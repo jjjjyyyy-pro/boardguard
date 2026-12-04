@@ -1,31 +1,31 @@
 {
   "engine": "deepseek-chat",
   "project": "PCB1",
-  "generatedAt": "2026-12-04T09:39:37.664Z",
-  "verdict": "BLOCKED",
+  "generatedAt": "2026-12-04T10:01:11.001Z",
+  "verdict": "PASS",
   "costSummary": {
-    "blocked": 1,
+    "blocked": 0,
     "extra": 0,
-    "confirm": 0,
-    "payableRisk": true
+    "confirm": 1,
+    "payableRisk": false
   },
   "issues": [
     {
-      "rule": "OUTLINE_CLOSED",
-      "nickname": "板框有效性",
-      "severity": "error",
+      "rule": "OUTLINE_MISSING",
+      "nickname": "板框未绘制",
+      "severity": "info",
       "item": "boardOutline",
-      "message": "板框只有 0 个顶点，无法构成闭合外形",
+      "message": "工程里没有检测到板框，板边距离检查已跳过",
       "location": "-",
-      "suggestion": "补全板框为闭合多段线",
-      "why": "板框不闭合或段数不足会被 CAM 拒单",
-      "plainWhy": "板框没闭合，工厂做不出外形，铣边路径算不出来，板子根本投不了产。",
-      "howToFix": "在板框层用闭合多段线重画外形，首尾点重合，别留缺口。",
+      "suggestion": "在板框层绘制一圈闭合外形（扩展 API 不提供板框绘制，需在编辑器里手工画）",
+      "why": "没有板框就没有成品尺寸，板边距离检查也无法进行；下单前必须补画",
+      "plainWhy": "没板框工厂不知道从哪切板，拼板、铣边全没法做，做出来尺寸全错。",
+      "howToFix": "在机械层或板框层画一圈闭合外形线，线宽0.1mm，与板子实际尺寸一致。",
       "cost": {
-        "level": "blocked",
-        "text": "不改直接拒单，工程连拼板和铣边程序都生成不了。"
+        "level": "confirm",
+        "text": "不改直接下单会被拒单，工厂无法排产，只能退回等你补板框。"
       },
-      "priority": 1
+      "priority": 2
     }
   ]
 }

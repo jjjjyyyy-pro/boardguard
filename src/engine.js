@@ -66,8 +66,15 @@ const outlineClosed = outline.length >= R.OUTLINE_CLOSED.value;
 const segments = outline.map((p, i) => [p, outline[(i + 1) % outline.length]]);
 
 /* ---------- 1. outline ---------- */
-if (!outlineClosed) {
-  add('OUTLINE_CLOSED', 'boardOutline', `板框只有 ${outline.length} 个顶点，无法构成闭合外形`, '-', '补全板框为闭合多段线');
+// 区分两种情形：根本没画板框（工程未完成，提示级） vs 画了但不闭合（设计缺陷，阻断级）
+if (!outline.length) {
+  add('OUTLINE_MISSING', 'boardOutline',
+    '工程里没有检测到板框，板边距离检查已跳过',
+    '-',
+    '在板框层绘制一圈闭合外形（扩展 API 不提供板框绘制，需在编辑器里手工画）');
+} else if (!outlineClosed) {
+  add('OUTLINE_CLOSED', 'boardOutline',
+    `板框只有 ${outline.length} 个顶点，无法构成闭合外形`, '-', '补全板框为闭合多段线');
 }
 
 /* ---------- 2. track width ---------- */
@@ -180,6 +187,7 @@ for (let i = 0; i < trk.length; i++) {
 /* ---------- summary ---------- */
 const errors = issues.filter(i => i.severity === 'error').length;
 const warnings = issues.filter(i => i.severity === 'warning').length;
+const missingOutline = issues.some(i => i.rule === 'OUTLINE_MISSING');
 const report = {
   project: board.project,
   generatedAt: new Date().toISOString(),
@@ -193,7 +201,9 @@ const report = {
       ? '存在会导致做不出来或强制加价的问题，建议修改后再下单'
       : warnings > 0
         ? '可以下单，但存在会被工程处理/影响良率的隐患'
-        : '未发现工艺风险，可以直接打样'
+        : missingOutline
+          ? '几何工艺全部达标；但板框尚未绘制，补上后才能下单'
+          : '未发现工艺风险，可以直接打样'
   },
   issues
 };

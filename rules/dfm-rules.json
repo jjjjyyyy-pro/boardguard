@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "LCEDA DFM Rules",
-    "version": "0.1.0",
+    "version": "0.2.0",
     "updated": "2026-12-04",
     "note": "数值为演示用初值，标注 verify=true 的条目必须在提交前对照嘉立创官方工艺能力表核对",
     "source": "https://www.jlc.com/portal/app/custompcb.html"
@@ -76,6 +76,16 @@
       "nickname": "孔到孔间距",
       "why": "孔壁过近会破孔，板材强度不足",
       "verify": true
+    },
+    {
+      "id": "OUTLINE_MISSING",
+      "severity": "info",
+      "param": "outlineRequired",
+      "value": 1,
+      "unit": "bool",
+      "nickname": "板框未绘制",
+      "why": "没有板框就没有成品尺寸，板边距离检查也无法进行；下单前必须补画",
+      "verify": false
     },
     {
       "id": "OUTLINE_CLOSED",

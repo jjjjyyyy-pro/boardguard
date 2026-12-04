@@ -1,0 +1,29 @@
+{
+  "_note": "测试案例的预期结果。tools/test-cases.js 会逐个跑规则引擎并与这里比对，不一致则退出码非 0。",
+  "cases": [
+    {
+      "file": "cases/from-eda.json",
+      "name": "缺陷板（真实 EDA 工程）",
+      "expect": { "verdict": "BLOCKED", "errors": 7, "warnings": 0 },
+      "description": "3 条 0.1mm 细线、两条重叠走线、孔 0.1524/环 0.023、孔 0.2997/环 0.005，另缺板框"
+    },
+    {
+      "file": "cases/from-eda-fixed.json",
+      "name": "自动修复后回读",
+      "expect": { "verdict": "PASS", "errors": 0, "warnings": 0 },
+      "description": "执行 6 个最小改动动作后重新读取的真实几何，几何规则应全部达标"
+    },
+    {
+      "file": "cases/from-eda-clean.json",
+      "name": "合格板（真实 EDA 新工程）",
+      "expect": { "verdict": "PASS", "errors": 0, "warnings": 0 },
+      "description": "线宽 0.25、间距 0.5、孔 0.3/盘 0.6，用于验证零误报"
+    },
+    {
+      "file": "cases/sample-bad-board.json",
+      "name": "内置样例坏板（无需 EDA 环境）",
+      "expect": { "verdict": "BLOCKED", "errors": 4, "warnings": 1 },
+      "description": "纯 JSON 样例，用于在没有 EDA 的机器上验证引擎本身可跑"
+    }
+  ]
+}

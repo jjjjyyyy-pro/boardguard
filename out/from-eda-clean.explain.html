@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>BoardGuard 预检报告 - PCB1</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2328;margin:0;padding:32px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:23px;margin:0 0 6px}
+.sub{color:#656d76;font-size:13px;margin-bottom:22px}
+.verdict{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #1a7f37;border-radius:10px;padding:16px 18px;margin-bottom:18px}
+.verdict .big{font-size:16px;font-weight:600;margin-bottom:4px}
+.summary{display:flex;gap:10px;margin-bottom:22px}
+.card{flex:1;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px}
+.card .n{font-size:24px;font-weight:600}
+.card .l{font-size:12px;color:#656d76;margin-top:2px}
+.issue{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.issue h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;color:#fff;font-weight:500}
+.row{font-size:13px;margin:6px 0;line-height:1.55}
+.row b{color:#0b6b3a;font-weight:600}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#656d76}
+.foot{margin-top:22px;font-size:12px;color:#656d76;text-align:center}
+</style></head><body><div class="wrap">
+<h1>BoardGuard 预检报告</h1>
+<div class="sub">PCB1 ｜ 解释引擎：deepseek-chat ｜ 2026-12-04 10:00:58</div>
+
+<div class="verdict">
+  <div class="big">能做、不加价，但 1 处会被工程改动或影响良率。</div>
+  <div class="mono">0 处硬问题 · 0 处加价项 · 1 处需确认</div>
+</div>
+
+<div class="summary">
+  <div class="card"><div class="n">1</div><div class="l">问题总数</div></div>
+  <div class="card"><div class="n" style="color:#d93025">0</div><div class="l">必须改</div></div>
+  <div class="card"><div class="n" style="color:#e37400">0</div><div class="l">会加价</div></div>
+  <div class="card"><div class="n" style="color:#8250df">1</div><div class="l">需确认</div></div>
+</div>
+
+<div class="issue">
+  <h3><span class="tag" style="background:#8250df">需工程确认</span>板框未绘制<span class="mono">boardOutline</span></h3>
+  <div class="row"><b>为什么危险：</b>没板框工厂不知道从哪切，拼板、铣边全没法做，做出来尺寸全靠猜，装不进外壳。</div>
+  <div class="row"><b>怎么改：</b>在板框层画出闭合外形线，线宽0.1mm，四角按需倒圆角。</div>
+  <div class="row"><b>对打样的影响：</b>不改直接下单会被拒单，工程无法出拼板图和铣边程序。</div>
+  <div class="row mono">实测：工程里没有检测到板框，板边距离检查已跳过｜位置：-</div>
+</div>
+
+<div class="foot">BoardGuard · 规则库 + AI 解释层 · 数据来自嘉立创EDA 真实工程</div>
+</div></body></html>

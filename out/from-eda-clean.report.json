@@ -1,0 +1,24 @@
+{
+  "project": "PCB1",
+  "generatedAt": "2026-12-04T10:02:16.652Z",
+  "rulesVersion": "0.2.0",
+  "summary": {
+    "total": 1,
+    "errors": 0,
+    "warnings": 0,
+    "verdict": "PASS",
+    "verdictText": "几何工艺全部达标；但板框尚未绘制，补上后才能下单"
+  },
+  "issues": [
+    {
+      "rule": "OUTLINE_MISSING",
+      "nickname": "板框未绘制",
+      "severity": "info",
+      "item": "boardOutline",
+      "message": "工程里没有检测到板框，板边距离检查已跳过",
+      "location": "-",
+      "suggestion": "在板框层绘制一圈闭合外形（扩展 API 不提供板框绘制，需在编辑器里手工画）",
+      "why": "没有板框就没有成品尺寸，板边距离检查也无法进行；下单前必须补画"
+    }
+  ]
+}

@@ -1,24 +1,24 @@
 {
   "project": "PCB1",
-  "generatedAt": "2026-12-04T09:39:32.984Z",
-  "rulesVersion": "0.1.0",
+  "generatedAt": "2026-12-04T10:02:16.537Z",
+  "rulesVersion": "0.2.0",
   "summary": {
     "total": 1,
-    "errors": 1,
+    "errors": 0,
     "warnings": 0,
-    "verdict": "BLOCKED",
-    "verdictText": "存在会导致做不出来或强制加价的问题，建议修改后再下单"
+    "verdict": "PASS",
+    "verdictText": "几何工艺全部达标；但板框尚未绘制，补上后才能下单"
   },
   "issues": [
     {
-      "rule": "OUTLINE_CLOSED",
-      "nickname": "板框有效性",
-      "severity": "error",
+      "rule": "OUTLINE_MISSING",
+      "nickname": "板框未绘制",
+      "severity": "info",
       "item": "boardOutline",
-      "message": "板框只有 0 个顶点，无法构成闭合外形",
+      "message": "工程里没有检测到板框，板边距离检查已跳过",
       "location": "-",
-      "suggestion": "补全板框为闭合多段线",
-      "why": "板框不闭合或段数不足会被 CAM 拒单"
+      "suggestion": "在板框层绘制一圈闭合外形（扩展 API 不提供板框绘制，需在编辑器里手工画）",
+      "why": "没有板框就没有成品尺寸，板边距离检查也无法进行；下单前必须补画"
     }
   ]
 }

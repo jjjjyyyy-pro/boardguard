@@ -5,7 +5,7 @@ body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;backgroun
 .wrap{max-width:900px;margin:0 auto}
 h1{font-size:23px;margin:0 0 6px}
 .sub{color:#656d76;font-size:13px;margin-bottom:22px}
-.verdict{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #d93025;border-radius:10px;padding:16px 18px;margin-bottom:18px}
+.verdict{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #1a7f37;border-radius:10px;padding:16px 18px;margin-bottom:18px}
 .verdict .big{font-size:16px;font-weight:600;margin-bottom:4px}
 .summary{display:flex;gap:10px;margin-bottom:22px}
 .card{flex:1;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px}
@@ -20,26 +20,26 @@ h1{font-size:23px;margin:0 0 6px}
 .foot{margin-top:22px;font-size:12px;color:#656d76;text-align:center}
 </style></head><body><div class="wrap">
 <h1>BoardGuard 预检报告</h1>
-<div class="sub">PCB1 ｜ 解释引擎：deepseek-chat ｜ 2026-12-04 09:39:37</div>
+<div class="sub">PCB1 ｜ 解释引擎：deepseek-chat ｜ 2026-12-04 10:01:11</div>
 
 <div class="verdict">
-  <div class="big">这块板现在下单会被拒或做坏。有 1 处必须修改的硬问题。</div>
-  <div class="mono">1 处硬问题 · 0 处加价项 · 0 处需确认</div>
+  <div class="big">能做、不加价，但 1 处会被工程改动或影响良率。</div>
+  <div class="mono">0 处硬问题 · 0 处加价项 · 1 处需确认</div>
 </div>
 
 <div class="summary">
   <div class="card"><div class="n">1</div><div class="l">问题总数</div></div>
-  <div class="card"><div class="n" style="color:#d93025">1</div><div class="l">必须改</div></div>
+  <div class="card"><div class="n" style="color:#d93025">0</div><div class="l">必须改</div></div>
   <div class="card"><div class="n" style="color:#e37400">0</div><div class="l">会加价</div></div>
-  <div class="card"><div class="n" style="color:#8250df">0</div><div class="l">需确认</div></div>
+  <div class="card"><div class="n" style="color:#8250df">1</div><div class="l">需确认</div></div>
 </div>
 
 <div class="issue">
-  <h3><span class="tag" style="background:#d93025">做不出来 / 必须改</span>板框有效性<span class="mono">boardOutline</span></h3>
-  <div class="row"><b>为什么危险：</b>板框没闭合，工厂做不出外形，铣边路径算不出来，板子根本投不了产。</div>
-  <div class="row"><b>怎么改：</b>在板框层用闭合多段线重画外形，首尾点重合，别留缺口。</div>
-  <div class="row"><b>对打样的影响：</b>不改直接拒单，工程连拼板和铣边程序都生成不了。</div>
-  <div class="row mono">实测：板框只有 0 个顶点，无法构成闭合外形｜位置：-</div>
+  <h3><span class="tag" style="background:#8250df">需工程确认</span>板框未绘制<span class="mono">boardOutline</span></h3>
+  <div class="row"><b>为什么危险：</b>没板框工厂不知道从哪切板，拼板、铣边全没法做，做出来尺寸全错。</div>
+  <div class="row"><b>怎么改：</b>在机械层或板框层画一圈闭合外形线，线宽0.1mm，与板子实际尺寸一致。</div>
+  <div class="row"><b>对打样的影响：</b>不改直接下单会被拒单，工厂无法排产，只能退回等你补板框。</div>
+  <div class="row mono">实测：工程里没有检测到板框，板边距离检查已跳过｜位置：-</div>
 </div>
 
 <div class="foot">BoardGuard · 规则库 + AI 解释层 · 数据来自嘉立创EDA 真实工程</div>

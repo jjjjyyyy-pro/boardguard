@@ -20,68 +20,68 @@ h1{font-size:23px;margin:0 0 6px}
 .foot{margin-top:22px;font-size:12px;color:#656d76;text-align:center}
 </style></head><body><div class="wrap">
 <h1>BoardGuard 预检报告</h1>
-<div class="sub">PCB1 ｜ 解释引擎：deepseek-chat ｜ 2026-12-04 09:37:26</div>
+<div class="sub">PCB1 ｜ 解释引擎：deepseek-chat ｜ 2026-12-04 10:01:08</div>
 
 <div class="verdict">
-  <div class="big">这块板现在下单会被拒或做坏。有 7 处必须修改的硬问题。</div>
-  <div class="mono">7 处硬问题 · 1 处加价项 · 0 处需确认</div>
+  <div class="big">这块板现在下单会被拒或做坏。有 6 处必须修改的硬问题。</div>
+  <div class="mono">6 处硬问题 · 1 处加价项 · 1 处需确认</div>
 </div>
 
 <div class="summary">
   <div class="card"><div class="n">8</div><div class="l">问题总数</div></div>
-  <div class="card"><div class="n" style="color:#d93025">7</div><div class="l">必须改</div></div>
+  <div class="card"><div class="n" style="color:#d93025">6</div><div class="l">必须改</div></div>
   <div class="card"><div class="n" style="color:#e37400">1</div><div class="l">会加价</div></div>
-  <div class="card"><div class="n" style="color:#8250df">0</div><div class="l">需确认</div></div>
+  <div class="card"><div class="n" style="color:#8250df">1</div><div class="l">需确认</div></div>
 </div>
 
 <div class="issue">
-  <h3><span class="tag" style="background:#d93025">做不出来 / 必须改</span>板框有效性<span class="mono">boardOutline</span></h3>
-  <div class="row"><b>为什么危险：</b>板框没闭合，工厂不知道板子长啥样，没法排料、铣边，做出来尺寸全错。</div>
-  <div class="row"><b>怎么改：</b>在板框层把外形画成首尾相接的闭合轮廓，别留缺口。</div>
-  <div class="row"><b>对打样的影响：</b>工厂直接拒单，连工程评审都进不去。</div>
-  <div class="row mono">实测：板框只有 0 个顶点，无法构成闭合外形｜位置：-</div>
-</div><div class="issue">
   <h3><span class="tag" style="background:#d93025">做不出来 / 必须改</span>最小线宽<span class="mono">7ed169dc24385114</span></h3>
-  <div class="row"><b>为什么危险：</b>线太细，蚀刻时容易断线或粗细不均，通电后可能直接开路。</div>
-  <div class="row"><b>怎么改：</b>把这条线宽从 0.1mm 改成 0.15mm 以上。</div>
-  <div class="row"><b>对打样的影响：</b>工厂按超下限处理，要么拒单要么强制加价走更细线工艺。</div>
+  <div class="row"><b>为什么危险：</b>线太细蚀刻时容易断线或缺口，做出来这条网络时通时不通，调试查半天。</div>
+  <div class="row"><b>怎么改：</b>把这条走线宽度从 0.1mm 改成 0.15mm 以上。</div>
+  <div class="row"><b>对打样的影响：</b>工厂按超下限判拒单，或强制加价走更细线路工艺，交期也拉长。</div>
   <div class="row mono">实测：线宽 0.1mm &lt; 工艺下限 0.127mm｜位置：10,15 (TOP)</div>
 </div><div class="issue">
   <h3><span class="tag" style="background:#d93025">做不出来 / 必须改</span>最小线宽<span class="mono">41772765a58f683c</span></h3>
-  <div class="row"><b>为什么危险：</b>线太细，蚀刻时容易断线或粗细不均，通电后可能直接开路。</div>
-  <div class="row"><b>怎么改：</b>把这条线宽从 0.1mm 改成 0.15mm 以上。</div>
-  <div class="row"><b>对打样的影响：</b>工厂按超下限处理，要么拒单要么强制加价走更细线工艺。</div>
+  <div class="row"><b>为什么危险：</b>线太细蚀刻时容易断线或缺口，做出来这条网络时通时不通，调试查半天。</div>
+  <div class="row"><b>怎么改：</b>把这条走线宽度从 0.1mm 改成 0.15mm 以上。</div>
+  <div class="row"><b>对打样的影响：</b>工厂按超下限判拒单，或强制加价走更细线路工艺，交期也拉长。</div>
   <div class="row mono">实测：线宽 0.1mm &lt; 工艺下限 0.127mm｜位置：10,20 (TOP)</div>
 </div><div class="issue">
   <h3><span class="tag" style="background:#d93025">做不出来 / 必须改</span>最小线宽<span class="mono">e7a2467b1ed41162</span></h3>
-  <div class="row"><b>为什么危险：</b>线太细，蚀刻时容易断线或粗细不均，通电后可能直接开路。</div>
-  <div class="row"><b>怎么改：</b>把这条线宽从 0.1mm 改成 0.15mm 以上。</div>
-  <div class="row"><b>对打样的影响：</b>工厂按超下限处理，要么拒单要么强制加价走更细线工艺。</div>
+  <div class="row"><b>为什么危险：</b>线太细蚀刻时容易断线或缺口，做出来这条网络时通时不通，调试查半天。</div>
+  <div class="row"><b>怎么改：</b>把这条走线宽度从 0.1mm 改成 0.15mm 以上。</div>
+  <div class="row"><b>对打样的影响：</b>工厂按超下限判拒单，或强制加价走更细线路工艺，交期也拉长。</div>
   <div class="row mono">实测：线宽 0.1mm &lt; 工艺下限 0.127mm｜位置：10,20.08 (TOP)</div>
 </div><div class="issue">
   <h3><span class="tag" style="background:#d93025">做不出来 / 必须改</span>最小孔环<span class="mono">8070cca196968561</span></h3>
-  <div class="row"><b>为什么危险：</b>孔边铜环太窄，钻孔稍有偏移就破环，过孔断路或可靠性极差。</div>
-  <div class="row"><b>怎么改：</b>把过孔焊盘直径加大，保证单边孔环不小于 0.15mm。</div>
-  <div class="row"><b>对打样的影响：</b>工厂拒单，或工程代改焊盘但仍按超差加价。</div>
+  <div class="row"><b>为什么危险：</b>孔边铜环太窄，钻孔稍有偏移就破环，过孔和线路断开，整板报废。</div>
+  <div class="row"><b>怎么改：</b>把过孔焊盘直径加大，保证单边孔环 0.15mm 以上。</div>
+  <div class="row"><b>对打样的影响：</b>工厂拒单，孔环不够没法保证钻孔对位，风险太大不敢投产。</div>
   <div class="row mono">实测：孔环单边 0.023mm &lt; 要求 0.13mm｜位置：35,10</div>
 </div><div class="issue">
   <h3><span class="tag" style="background:#d93025">做不出来 / 必须改</span>最小孔环<span class="mono">6941897065f1b9f6</span></h3>
-  <div class="row"><b>为什么危险：</b>孔边铜环几乎没了，钻孔一偏就破环，过孔直接断路。</div>
-  <div class="row"><b>怎么改：</b>把过孔焊盘直径加大，保证单边孔环不小于 0.15mm。</div>
-  <div class="row"><b>对打样的影响：</b>工厂拒单，或工程代改焊盘但仍按超差加价。</div>
+  <div class="row"><b>为什么危险：</b>孔边铜环几乎为零，钻孔一偏就破环，过孔和线路断开，整板报废。</div>
+  <div class="row"><b>怎么改：</b>把过孔焊盘直径加大，保证单边孔环 0.15mm 以上。</div>
+  <div class="row"><b>对打样的影响：</b>工厂拒单，孔环不够没法保证钻孔对位，风险太大不敢投产。</div>
   <div class="row mono">实测：孔环单边 0.005mm &lt; 要求 0.13mm｜位置：35,20</div>
 </div><div class="issue">
   <h3><span class="tag" style="background:#d93025">做不出来 / 必须改</span>最小间距<span class="mono">41772765a58f683c~e7a2467b1ed41162</span></h3>
-  <div class="row"><b>为什么危险：</b>两条线已经叠在一起，等于短路，做出来这俩网络直接导通。</div>
+  <div class="row"><b>为什么危险：</b>两条线已经叠在一起，做出来就是短路，上电直接烧器件或整板不工作。</div>
   <div class="row"><b>怎么改：</b>把这两条走线拉开，边到边间距做到 0.15mm 以上。</div>
-  <div class="row"><b>对打样的影响：</b>工厂拒单，这是短路级错误，没人敢做。</div>
+  <div class="row"><b>对打样的影响：</b>工厂拒单，短路图形没法蚀刻，必须你改完重新出图才能投产。</div>
   <div class="row mono">实测：两条 TOP 走线边到边间距 -0.020mm &lt; 要求 0.127mm（实际已重叠/短路）｜位置：10,20 ~ 10,20.08</div>
 </div><div class="issue">
   <h3><span class="tag" style="background:#e37400">需加价工艺</span>最小过孔孔径<span class="mono">8070cca196968561</span></h3>
-  <div class="row"><b>为什么危险：</b>孔太小钻头钻不动，容易断钻、孔壁镀铜不牢，过孔时通时不通。</div>
-  <div class="row"><b>怎么改：</b>把过孔孔径从 0.15mm 改成 0.3mm。</div>
-  <div class="row"><b>对打样的影响：</b>工厂拒单，或强制加价换激光钻孔工艺。</div>
+  <div class="row"><b>为什么危险：</b>孔太小钻头钻不下去，硬钻会断刀或孔壁铜薄，过孔电阻大甚至不通。</div>
+  <div class="row"><b>怎么改：</b>把这个过孔孔径从 0.15mm 改成 0.3mm。</div>
+  <div class="row"><b>对打样的影响：</b>工厂拒单，普通钻机做不了这孔径，要换激光钻孔工艺并加价。</div>
   <div class="row mono">实测：过孔孔径 0.1524mm &lt; 下限 0.2mm｜位置：35,10</div>
+</div><div class="issue">
+  <h3><span class="tag" style="background:#8250df">需工程确认</span>板框未绘制<span class="mono">boardOutline</span></h3>
+  <div class="row"><b>为什么危险：</b>没板框工厂不知道板子切多大，没法排拼板、算不出板边距离，做出来外形全靠猜。</div>
+  <div class="row"><b>怎么改：</b>在机械层或板框层画一圈闭合外形线，尺寸按你实际结构图给。</div>
+  <div class="row"><b>对打样的影响：</b>工厂直接拒单，工程无法出生产工具，得等你补板框才能往下走。</div>
+  <div class="row mono">实测：工程里没有检测到板框，板边距离检查已跳过｜位置：-</div>
 </div>
 
 <div class="foot">BoardGuard · 规则库 + AI 解释层 · 数据来自嘉立创EDA 真实工程</div>

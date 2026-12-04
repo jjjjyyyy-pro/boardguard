@@ -1,0 +1,138 @@
+{
+  "project": "PCB1",
+  "source": {
+    "kind": "lceda-pro CLI（真实工程数据）",
+    "pcbUuid": "ba49e348ad4cfa7a",
+    "unit": "mil -> mm",
+    "readAt": "2026-12-04T10:00:44.710Z",
+    "stackup": null
+  },
+  "boardOutline": [],
+  "tracks": [
+    {
+      "id": "54a0a2043e17d53f",
+      "net": "",
+      "layer": "TOP",
+      "width": 0.25,
+      "points": [
+        [
+          15,
+          15
+        ],
+        [
+          35,
+          15
+        ]
+      ]
+    },
+    {
+      "id": "0ecf31ff561bd6ec",
+      "net": "",
+      "layer": "TOP",
+      "width": 0.25,
+      "points": [
+        [
+          15,
+          17
+        ],
+        [
+          35,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "7d0363456d281369",
+      "net": "",
+      "layer": "TOP",
+      "width": 0.25,
+      "points": [
+        [
+          15,
+          19
+        ],
+        [
+          35,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "173233ecffdfa935",
+      "net": "",
+      "layer": "TOP",
+      "width": 0.25,
+      "points": [
+        [
+          15,
+          21
+        ],
+        [
+          35,
+          21
+        ]
+      ]
+    },
+    {
+      "id": "2e19924d69e9800e",
+      "net": "",
+      "layer": "TOP",
+      "width": 0.25,
+      "points": [
+        [
+          15,
+          23
+        ],
+        [
+          35,
+          23
+        ]
+      ]
+    },
+    {
+      "id": "6a0d4069c204c6c3",
+      "net": "",
+      "layer": "BOTTOM",
+      "width": 0.25,
+      "points": [
+        [
+          15,
+          28
+        ],
+        [
+          35,
+          28
+        ]
+      ]
+    }
+  ],
+  "vias": [
+    {
+      "id": "c499c897efb8d787",
+      "net": "",
+      "x": 18,
+      "y": 33,
+      "drill": 0.2997,
+      "pad": 0.5994
+    },
+    {
+      "id": "4c3acf71d258aed4",
+      "net": "",
+      "x": 24,
+      "y": 33,
+      "drill": 0.2997,
+      "pad": 0.5994
+    },
+    {
+      "id": "e9f8379679151c9d",
+      "net": "",
+      "x": 30,
+      "y": 33,
+      "drill": 0.2997,
+      "pad": 0.5994
+    }
+  ],
+  "pads": [],
+  "silkscreen": [],
+  "holes": []
+}

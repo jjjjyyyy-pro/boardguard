@@ -1,0 +1,15 @@
+{
+  "name": "boardguard",
+  "version": "0.1.0",
+  "description": "打样前可制造性预检 Agent —— 读取真实 EDA 工程，判定工艺风险，给最小改动方案并二次复核",
+  "private": true,
+  "scripts": {
+    "test": "node tools/test-cases.js",
+    "check": "node src/engine.js",
+    "explain": "node src/explain.js",
+    "plan": "node src/planner.js",
+    "compare": "node src/compare.js"
+  },
+  "keywords": ["easyeda", "lceda", "dfm", "pcb", "agent", "嘉立创"],
+  "license": "MIT"
+}
