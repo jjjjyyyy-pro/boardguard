@@ -1,42 +1,62 @@
-# BoardGuard — 打样前可制造性预检 Agent
+# BoardGuard — 打样前的自动改板助手
 
-> 在点“下单”之前，先把会让你赔钱、返工、被迫加价的问题挑出来。
+> 它不只告诉你板子哪里有问题，还会**自己动手改好**，改完再复查一遍。
 
-嘉立创EDA（专业版）的 AI 助手。读取真实工程数据，对照嘉立创工艺能力表做规则检查，
-输出一份**非工程师也能看懂**的中文诊断报告：哪里有问题、为什么危险、改哪个参数。
+嘉立创EDA（专业版）的 DFM Agent。读取**真实工程数据**，对照嘉立创工艺能力表逐条判定，
+把结果翻译成"为什么危险 / 怎么改 / 不改会怎样"，然后**自动执行最小改动方案并二次复核**。
+
+支持自然语言下指令：
+
+```bash
+node src/agent.js "把不达标的孔环和细线都改到合规"
+# → set_line_width 7ed169dc → 0.25mm
+# → resize_via     69418970 → 孔 0.3 / 盘 0.6
+```
 
 ## 为什么做这个
 
 - 打样一次几十到几百元，返工一次赔时间赔钱，但多数人下单前只跑一次 DRC
-- DRC 检查的是“设计规则”，不是“工厂能不能做、会不会加价”
-- 现有开源项目（easyeda-agent、jlcmcp）覆盖的是“画板自动化”，没有覆盖“下单前风险预检”
+- DRC 检查的是"设计规则一致性"，不是"这家工厂能不能做、会不会加价"
+- **官方 DFM 只在私有化部署版本可用**：个人版调用 `pcb_Dfm.getDfmRules()` 直接返回
+  「DFM 仅在私有化构建可用」——普通用户和中小团队，下单前真的没有工具可查
+- 现有开源项目（easyeda-agent、jlcmcp）覆盖的是"从零画板自动化"，
+  没有覆盖"画完之后、下单之前的质量关卡"
+
+## 它能做什么（四步闭环）
+
+```
+读真实工程  →  逐条判定  →  自动改并回读校验  →  二次复核出对比
+   ↑                                                  │
+   └──────────────  11 条工艺规则，全部定位到图元  ←────┘
+```
 
 ## 现状
 
 | 模块 | 状态 |
 |---|---|
-| 规则引擎（8 条工艺规则 + 线间距检查） | ✅ 可运行 |
-| 样例板检出（4 类缺陷） | ✅ 已通过 |
-| **真实 EDA 工程读取（lceda-pro CLI）** | ✅ **已打通，读回 6 线 / 3 孔** |
-| **真实板子检出（7 处缺陷全命中）** | ✅ **已通过** |
-| **自动修复规划 + 二次复核（8 → 1）** | ✅ **已通过（6 个动作修掉 7 个问题）** |
-| HTML 报告 | ✅ 已生成 |
-| AI 解释层（DeepSeek） | ✅ 已接入（成本等级由规则表决定，模型只负责表达） |
+| 真实 EDA 工程读取（lceda-pro CLI） | ✅ 读回 6 线 / 3 孔，含真实 UUID 与坐标 |
+| 规则库（11 条工艺规则） | ✅ 可运行 |
+| 真实板子检出 | ✅ 7 处缺陷全命中 |
+| **自动修复 + 二次复核** | ✅ 6 个动作修掉 7 个问题（8 → 1） |
+| **自然语言改板 Agent** | ✅ 意图 → 计划 → 安全校验 → 执行 → 复查 |
+| AI 解释层（DeepSeek） | ✅ 成本等级由规则表决定，模型只负责表达 |
+| 测试案例 | ✅ 4 个，`npm test` 全绿 |
+| Agent Skill 形态 | ✅ `skill/boardguard-dfm/SKILL.md` |
 
 ## 快速开始
 
 ```bash
-# 方式 A：跑内置样例
-node src/engine.js cases/sample-bad-board.json
+npm test                                   # 四个案例自检，一条命令验证
 
-# 方式 B：跑从真实 EDA 工程读回的数据
-node src/from-eda.js                                   # mil -> mm 归一化
-node src/engine.js cases/from-eda.json                 # 出报告
-
-# 方式 C：Windows 双击 bin/run-step7.cmd（在运行中的 EDA 里画板并回读）
+node src/engine.js cases/from-eda.json     # 规则判定
+node src/explain.js out/from-eda.report.json   # 人话报告（需 DeepSeek key）
+node src/planner.js cases/from-eda.json    # 生成最小改动方案
+node src/agent.js "把孔环都改到合规"        # 自然语言改板
+node src/compare.js                        # 修改前后对比
 ```
 
-输出：`out/<case>.report.json`（机器可读）与 `out/<case>.report.html`（人话报告）。
+输出：`out/<case>.report.json`（机器可读）、`.report.html`（规则报告）、
+`.explain.html`（人话报告）、`closed-loop.html`（前后对比）。
 
 ## 已验证的真实链路（2026-12-04）
 
