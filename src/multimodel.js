@@ -22,7 +22,7 @@ function loadConfig() {
 }
 const cfg = loadConfig();
 
-const PROVIDERS = (cfg.models && cfg.models.length) ? cfg.models : [
+const PROVIDERS = (cfg.models && cfg.models.length) ? cfg.models.filter(m => m.enabled !== false) : [
 	{ name: 'deepseek-chat', vendor: 'DeepSeek', baseUrl: 'https://api.deepseek.com', model: 'deepseek-chat', apiKey: cfg.deepseekApiKey },
 	{ name: 'deepseek-reasoner', vendor: 'DeepSeek', baseUrl: 'https://api.deepseek.com', model: 'deepseek-reasoner', apiKey: cfg.deepseekApiKey }
 ].filter(p => p.apiKey);
@@ -97,7 +97,8 @@ async function askOne(provider, issue) {
 			} catch (e) {
 				matrix[p.name].push('E');
 				process.stdout.write('E');
-				usage[p.name] = (usage[p.name] || '') + ' ' + e.message.slice(0, 60);
+				usage[p.name] = (usage[p.name] || '') + ' ' + e.message.slice(0, 80);
+				console.error('\n  [' + p.name + '] ' + e.message.slice(0, 80));
 			}
 		}
 		console.log('');
