@@ -1,7 +1,7 @@
 {
   "project": "sample-bad-board",
-  "generatedAt": "2026-12-04T10:02:16.751Z",
-  "rulesVersion": "0.2.0",
+  "generatedAt": "2026-12-04T10:06:12.739Z",
+  "rulesVersion": "0.3.0",
   "summary": {
     "total": 5,
     "errors": 4,

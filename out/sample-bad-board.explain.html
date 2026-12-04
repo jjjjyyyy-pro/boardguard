@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>BoardGuard 预检报告 - sample-bad-board</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2328;margin:0;padding:32px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:23px;margin:0 0 6px}
+.sub{color:#656d76;font-size:13px;margin-bottom:22px}
+.verdict{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #d93025;border-radius:10px;padding:16px 18px;margin-bottom:18px}
+.verdict .big{font-size:16px;font-weight:600;margin-bottom:4px}
+.summary{display:flex;gap:10px;margin-bottom:22px}
+.card{flex:1;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px}
+.card .n{font-size:24px;font-weight:600}
+.card .l{font-size:12px;color:#656d76;margin-top:2px}
+.issue{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.issue h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;color:#fff;font-weight:500}
+.row{font-size:13px;margin:6px 0;line-height:1.55}
+.row b{color:#0b6b3a;font-weight:600}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#656d76}
+.foot{margin-top:22px;font-size:12px;color:#656d76;text-align:center}
+</style></head><body><div class="wrap">
+<h1>BoardGuard 预检报告</h1>
+<div class="sub">sample-bad-board ｜ 解释引擎：local-template ｜ 2026-12-04 10:06:12</div>
+
+<div class="verdict">
+  <div class="big">这块板现在下单会被拒或做坏。有 3 处必须修改的硬问题。</div>
+  <div class="mono">3 处硬问题 · 1 处加价项 · 1 处需确认</div>
+</div>
+
+<div class="summary">
+  <div class="card"><div class="n">5</div><div class="l">问题总数</div></div>
+  <div class="card"><div class="n" style="color:#d93025">3</div><div class="l">必须改</div></div>
+  <div class="card"><div class="n" style="color:#e37400">1</div><div class="l">会加价</div></div>
+  <div class="card"><div class="n" style="color:#8250df">1</div><div class="l">需确认</div></div>
+</div>
+
+<div class="issue">
+  <h3><span class="tag" style="background:#d93025">做不出来 / 必须改</span>最小线宽<span class="mono">T2</span></h3>
+  <div class="row"><b>为什么危险：</b>低于工艺下限会直接做不出来，或被迫升级到更贵的工艺档</div>
+  <div class="row"><b>怎么改：</b>把该段线宽改到 ≥0.127mm；若走电流较大，建议直接给到 0.25mm 以上</div>
+  <div class="row"><b>对打样的影响：</b>低于常规工艺下限，需升级到更细线工艺（加价）或直接做不出来</div>
+  <div class="row mono">实测：线宽 0.1mm &lt; 工艺下限 0.127mm｜位置：10,20 (L1)</div>
+</div><div class="issue">
+  <h3><span class="tag" style="background:#d93025">做不出来 / 必须改</span>铜到板边距离<span class="mono">T3</span></h3>
+  <div class="row"><b>为什么危险：</b>铣边公差会切到铜皮，导致短路或露铜</div>
+  <div class="row"><b>怎么改：</b>把铜皮往板内移，或扩大板框，让出 ≥0.2mm 铣边余量</div>
+  <div class="row"><b>对打样的影响：</b>铣边切到铜，短路或露铜，需改板框重打</div>
+  <div class="row mono">实测：铜皮距板边 0.050mm &lt; 要求 0.2mm｜位置：0.05,30</div>
+</div><div class="issue">
+  <h3><span class="tag" style="background:#d93025">做不出来 / 必须改</span>最小孔环<span class="mono">V2</span></h3>
+  <div class="row"><b>为什么危险：</b>孔环不足在钻孔偏移时会破环，造成开路</div>
+  <div class="row"><b>怎么改：</b>焊盘外径至少给到「孔径 + 0.26mm」；或把孔径缩小</div>
+  <div class="row"><b>对打样的影响：</b>破环开路，做出来就是坏板，返工重打</div>
+  <div class="row mono">实测：孔环单边 0.050mm &lt; 要求 0.13mm｜位置：25,15</div>
+</div><div class="issue">
+  <h3><span class="tag" style="background:#e37400">需加价工艺</span>最小过孔孔径<span class="mono">V3</span></h3>
+  <div class="row"><b>为什么危险：</b>孔径过小钻孔成本上升且良率下降</div>
+  <div class="row"><b>怎么改：</b>孔径改到 ≥0.2mm；确实需要更小孔必须走高阶工艺（会加价）</div>
+  <div class="row"><b>对打样的影响：</b>需激光钻孔/更高阶工艺，单价明显上升</div>
+  <div class="row mono">实测：过孔孔径 0.15mm &lt; 下限 0.2mm｜位置：60,20</div>
+</div><div class="issue">
+  <h3><span class="tag" style="background:#8250df">需工程确认</span>丝印压焊盘<span class="mono">S1</span></h3>
+  <div class="row"><b>为什么危险：</b>丝印油墨落在焊盘上会影响焊接，通常需要工程删除</div>
+  <div class="row"><b>怎么改：</b>把丝印文字/线移出焊盘范围，避免被工程裁掉</div>
+  <div class="row"><b>对打样的影响：</b>工程会裁掉压焊盘的丝印，不加价但会丢标识（可能装反）</div>
+  <div class="row mono">实测：丝印与焊盘 P1 间距 0.000mm &lt; 0.15mm｜位置：30,40.1</div>
+</div>
+
+<div class="foot">BoardGuard · 规则库 + AI 解释层 · 数据来自嘉立创EDA 真实工程</div>
+</div></body></html>

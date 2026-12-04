@@ -184,6 +184,48 @@ for (let i = 0; i < trk.length; i++) {
   }
 }
 
+/* ---------- 8. via to track clearance ---------- */
+(board.vias || []).forEach(v => {
+  (board.tracks || []).forEach(t => {
+    if (t.layer !== 'TOP' && t.layer !== 'BOTTOM') return;
+    const centre = distPointToSegment([v.x, v.y], t.points[0], t.points[1]);
+    const gap = centre - v.pad / 2 - t.width / 2;
+    if (gap < R.VIA_TO_TRACK.value) {
+      add('VIA_TO_TRACK', `${v.id}~${t.id}`,
+        `过孔焊盘到 ${t.layer} 走线边到边 ${gap.toFixed(3)}mm < 要求 ${R.VIA_TO_TRACK.value}mm`,
+        `${v.x},${v.y}`,
+        '把走线绕开过孔，或缩小焊盘/孔径；若本来就该连在一起，请用同一网络并接受短接');
+    }
+  });
+});
+
+/* ---------- 9. acute angle between connected tracks ---------- */
+const samePt = (a, b, tol = 0.01) => Math.abs(a[0] - b[0]) <= tol && Math.abs(a[1] - b[1]) <= tol;
+const trkList = board.tracks || [];
+for (let i = 0; i < trkList.length; i++) {
+  for (let j = i + 1; j < trkList.length; j++) {
+    const a = trkList[i], b = trkList[j];
+    if (a.layer !== b.layer) continue;
+    for (const [pa, otherA] of [[a.points[0], a.points[1]], [a.points[1], a.points[0]]]) {
+      for (const [pb, otherB] of [[b.points[0], b.points[1]], [b.points[1], b.points[0]]]) {
+        if (!samePt(pa, pb)) continue;
+        const v1 = [otherA[0] - pa[0], otherA[1] - pa[1]];
+        const v2 = [otherB[0] - pb[0], otherB[1] - pb[1]];
+        const n1 = Math.hypot(...v1), n2 = Math.hypot(...v2);
+        if (n1 < 1e-6 || n2 < 1e-6) continue;
+        const cos = Math.max(-1, Math.min(1, (v1[0] * v2[0] + v1[1] * v2[1]) / (n1 * n2)));
+        const angle = Math.acos(cos) * 180 / Math.PI;
+        if (angle < R.ACUTE_ANGLE.value) {
+          add('ACUTE_ANGLE', `${a.id}~${b.id}`,
+            `两条走线在 (${pa[0]},${pa[1]}) 处夹角 ${angle.toFixed(1)}° < ${R.ACUTE_ANGLE.value}°，形成酸性夹角`,
+            `${pa[0]},${pa[1]}`,
+            '把拐角改成钝角（≥90° 最稳），或用圆弧过渡，避免蚀刻残铜');
+        }
+      }
+    }
+  }
+}
+
 /* ---------- summary ---------- */
 const errors = issues.filter(i => i.severity === 'error').length;
 const warnings = issues.filter(i => i.severity === 'warning').length;

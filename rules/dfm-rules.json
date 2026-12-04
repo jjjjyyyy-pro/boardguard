@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "LCEDA DFM Rules",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "updated": "2026-12-04",
     "note": "数值为演示用初值，标注 verify=true 的条目必须在提交前对照嘉立创官方工艺能力表核对",
     "source": "https://www.jlc.com/portal/app/custompcb.html"
@@ -95,6 +95,26 @@
       "unit": "segments",
       "nickname": "板框有效性",
       "why": "板框不闭合或段数不足会被 CAM 拒单",
+      "verify": false
+    },
+    {
+      "id": "VIA_TO_TRACK",
+      "severity": "error",
+      "param": "minViaTrackClearance",
+      "value": 0.2,
+      "unit": "mm",
+      "nickname": "过孔到走线间距",
+      "why": "孔环与走线太近，钻孔偏移会啃到走线，形成缺口或短路",
+      "verify": true
+    },
+    {
+      "id": "ACUTE_ANGLE",
+      "severity": "warning",
+      "param": "minTrackAngle",
+      "value": 60,
+      "unit": "deg",
+      "nickname": "锐角走线",
+      "why": "小于 60 度的夹角在蚀刻时容易残留铜（酸角），造成短路或阻抗突变",
       "verify": false
     }
   ]

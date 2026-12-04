@@ -41,7 +41,10 @@ const COST = {
 	EDGE_CLEARANCE: { level: 'blocked', text: '铣边切到铜，短路或露铜，需改板框重打' },
 	SILK_ON_PAD: { level: 'confirm', text: '工程会裁掉压焊盘的丝印，不加价但会丢标识（可能装反）' },
 	DRILL_TO_DRILL: { level: 'confirm', text: '孔壁过近易破孔，工厂可能要求拉大孔距后再下单' },
-	OUTLINE_CLOSED: { level: 'blocked', text: 'CAM 直接拒单，无法进入生产' }
+	OUTLINE_CLOSED: { level: 'blocked', text: 'CAM 直接拒单，无法进入生产' },
+	OUTLINE_MISSING: { level: 'confirm', text: '没有成品尺寸无法排产，需先在板框层画闭合外形' },
+	VIA_TO_TRACK: { level: 'blocked', text: '钻孔啃到走线，形成缺口或短路，需改板重打' },
+	ACUTE_ANGLE: { level: 'confirm', text: '酸性夹角会残留铜，工厂可能要求整改后再排产' }
 };
 
 /* ---------- 本地兜底解释（无 key 时也能出报告） ---------- */

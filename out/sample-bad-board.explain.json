@@ -1,0 +1,99 @@
+{
+  "engine": "local-template",
+  "project": "sample-bad-board",
+  "generatedAt": "2026-12-04T10:06:12.065Z",
+  "verdict": "BLOCKED",
+  "costSummary": {
+    "blocked": 3,
+    "extra": 1,
+    "confirm": 1,
+    "payableRisk": true
+  },
+  "issues": [
+    {
+      "rule": "TRACK_MIN_WIDTH",
+      "nickname": "最小线宽",
+      "severity": "error",
+      "item": "T2",
+      "message": "线宽 0.1mm < 工艺下限 0.127mm",
+      "location": "10,20 (L1)",
+      "suggestion": "加宽到 ≥0.127mm；若电流较大建议 ≥0.25mm",
+      "why": "低于工艺下限会直接做不出来，或被迫升级到更贵的工艺档",
+      "plainWhy": "低于工艺下限会直接做不出来，或被迫升级到更贵的工艺档",
+      "howToFix": "把该段线宽改到 ≥0.127mm；若走电流较大，建议直接给到 0.25mm 以上",
+      "cost": {
+        "level": "blocked",
+        "text": "低于常规工艺下限，需升级到更细线工艺（加价）或直接做不出来"
+      },
+      "priority": 1
+    },
+    {
+      "rule": "EDGE_CLEARANCE",
+      "nickname": "铜到板边距离",
+      "severity": "error",
+      "item": "T3",
+      "message": "铜皮距板边 0.050mm < 要求 0.2mm",
+      "location": "0.05,30",
+      "suggestion": "把该对象向板内移动，或修改板框让出铣边余量",
+      "why": "铣边公差会切到铜皮，导致短路或露铜",
+      "plainWhy": "铣边公差会切到铜皮，导致短路或露铜",
+      "howToFix": "把铜皮往板内移，或扩大板框，让出 ≥0.2mm 铣边余量",
+      "cost": {
+        "level": "blocked",
+        "text": "铣边切到铜，短路或露铜，需改板框重打"
+      },
+      "priority": 1
+    },
+    {
+      "rule": "VIA_MIN_ANNULAR_RING",
+      "nickname": "最小孔环",
+      "severity": "error",
+      "item": "V2",
+      "message": "孔环单边 0.050mm < 要求 0.13mm",
+      "location": "25,15",
+      "suggestion": "加大焊盘到 ≥0.46mm，或减小孔径",
+      "why": "孔环不足在钻孔偏移时会破环，造成开路",
+      "plainWhy": "孔环不足在钻孔偏移时会破环，造成开路",
+      "howToFix": "焊盘外径至少给到「孔径 + 0.26mm」；或把孔径缩小",
+      "cost": {
+        "level": "blocked",
+        "text": "破环开路，做出来就是坏板，返工重打"
+      },
+      "priority": 1
+    },
+    {
+      "rule": "VIA_MIN_DRILL",
+      "nickname": "最小过孔孔径",
+      "severity": "error",
+      "item": "V3",
+      "message": "过孔孔径 0.15mm < 下限 0.2mm",
+      "location": "60,20",
+      "suggestion": "改为 ≥0.2mm；若必须用更小孔需走高阶工艺并加价",
+      "why": "孔径过小钻孔成本上升且良率下降",
+      "plainWhy": "孔径过小钻孔成本上升且良率下降",
+      "howToFix": "孔径改到 ≥0.2mm；确实需要更小孔必须走高阶工艺（会加价）",
+      "cost": {
+        "level": "extra",
+        "text": "需激光钻孔/更高阶工艺，单价明显上升"
+      },
+      "priority": 1
+    },
+    {
+      "rule": "SILK_ON_PAD",
+      "nickname": "丝印压焊盘",
+      "severity": "warning",
+      "item": "S1",
+      "message": "丝印与焊盘 P1 间距 0.000mm < 0.15mm",
+      "location": "30,40.1",
+      "suggestion": "把丝印文字移开，或让 ENGINEER 在 CAM 阶段裁掉压焊盘部分",
+      "why": "丝印油墨落在焊盘上会影响焊接，通常需要工程删除",
+      "plainWhy": "丝印油墨落在焊盘上会影响焊接，通常需要工程删除",
+      "howToFix": "把丝印文字/线移出焊盘范围，避免被工程裁掉",
+      "cost": {
+        "level": "confirm",
+        "text": "工程会裁掉压焊盘的丝印，不加价但会丢标识（可能装反）"
+      },
+      "priority": 2
+    }
+  ]
+}
