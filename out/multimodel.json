@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-04T11:06:02.672Z",
+  "generatedAt": "2026-12-04T11:49:58.277Z",
   "models": [
-    "deepseek-chat",
-    "deepseek-reasoner"
+    "GLM-4-32B",
+    "DeepSeek-V3.2"
   ],
   "rows": [
     {
@@ -15,10 +15,10 @@
       "idx": 0,
       "answers": [
         "A",
-        "B"
+        "A"
       ],
-      "agreeWithRule": 1,
-      "unanimous": false
+      "agreeWithRule": 2,
+      "unanimous": true
     },
     {
       "no": 2,
@@ -30,10 +30,10 @@
       "idx": 1,
       "answers": [
         "A",
-        "B"
+        "A"
       ],
-      "agreeWithRule": 1,
-      "unanimous": false
+      "agreeWithRule": 2,
+      "unanimous": true
     },
     {
       "no": 3,
@@ -45,10 +45,10 @@
       "idx": 2,
       "answers": [
         "A",
-        "B"
+        "A"
       ],
-      "agreeWithRule": 1,
-      "unanimous": false
+      "agreeWithRule": 2,
+      "unanimous": true
     },
     {
       "no": 4,
@@ -84,16 +84,16 @@
       "no": 6,
       "rule": "CLEARANCE_MIN",
       "nickname": "最小间距",
-      "fact": "两条 TOP 走线边到边间距 -0.020mm < 要求 0.127mm（实际已重叠/短路）",
+      "fact": "两条 TOP 走线边到边间距 0.080mm < 要求 0.127mm",
       "expected": "A",
       "level": "blocked",
       "idx": 5,
       "answers": [
         "A",
-        "A"
+        "B"
       ],
-      "agreeWithRule": 2,
-      "unanimous": true
+      "agreeWithRule": 1,
+      "unanimous": false
     },
     {
       "no": 7,
@@ -119,8 +119,8 @@
       "level": "confirm",
       "idx": 7,
       "answers": [
-        "A",
-        "C"
+        "C",
+        "A"
       ],
       "agreeWithRule": 1,
       "unanimous": false
@@ -128,13 +128,13 @@
   ],
   "perModel": [
     {
-      "model": "deepseek-chat",
-      "agreement": 6,
+      "model": "GLM-4-32B",
+      "agreement": 7,
       "total": 8
     },
     {
-      "model": "deepseek-reasoner",
-      "agreement": 5,
+      "model": "DeepSeek-V3.2",
+      "agreement": 6,
       "total": 8
     }
   ]

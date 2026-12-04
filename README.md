@@ -126,7 +126,7 @@ lceda-pro CLI (bridge 4.1.123)
 
 ## 多模型交叉验证
 
-同一份结论交给多个模型独立判断「不改直接下单会怎样」，再与规则表比对——
+同一份结论交给多个厂商的模型独立判断「不改直接下单会怎样」，再与规则表比对——
 量化一致性，而不是拿几段措辞不同的文字说都挺好。
 
 ```
@@ -134,9 +134,9 @@ node src/explain.js out/demo.report.json      # 生成结论
 node src/multimodel.js out/demo.explain.json  # 多模型验证 → out/multimodel.html
 ```
 
-实测（缺陷板 8 条）：deepseek-chat 与规则一致 6/8，deepseek-reasoner 5/8。
-分歧中有一条暴露了**规则表本身偏严**（0.1mm 线宽判做不出来，实际更像需加价），
-已列为待优化项 —— 详见 [docs/MULTIMODEL.md](docs/MULTIMODEL.md)。
+实测（缺陷板 8 条）：GLM-4-32B 与规则一致 7/8，DeepSeek-V3.2 6/8，两模型互相一致 5/8。
+其中一条分歧暴露了**规则表本身可能偏严**（0.1mm 线宽判「做不出来」，实际更像「需加价」），已列入待优化项。
+Qwen 与 Kimi 经聚合平台调用超时，未纳入统计，原因如实记录。详见 [docs/MULTIMODEL.md](docs/MULTIMODEL.md)。
 
 ## 测试案例（`npm test` 自动核对）
 

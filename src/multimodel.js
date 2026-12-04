@@ -68,7 +68,8 @@ async function askOne(provider, issue) {
 	const res = await fetch(provider.baseUrl.replace(/\/$/, '') + '/chat/completions', {
 		method: 'POST',
 		headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + provider.apiKey },
-		body: JSON.stringify(body)
+		body: JSON.stringify(body),
+		signal: AbortSignal.timeout(60000)
 	});
 	if (!res.ok) throw new Error(`${provider.name} HTTP ${res.status} ${(await res.text()).slice(0, 120)}`);
 	const j = await res.json();
@@ -91,6 +92,7 @@ async function askOne(provider, issue) {
 		process.stdout.write(`[${p.name}] `);
 		for (const it of issues) {
 			try {
+				await new Promise(r => setTimeout(r, 400));
 				const a = await askOne(p, it);
 				matrix[p.name].push(a);
 				process.stdout.write(a);
@@ -125,7 +127,7 @@ async function askOne(provider, issue) {
 	});
 
 	const unanimousCount = rows.filter(r => r.unanimous).length;
-	const agreeAll = rows.filter(r => r.agreement === undefined ? false : r.agreeWithRule === names.length).length;
+	const agreeAll = rows.filter(r => r.agreeWithRule === names.length).length;
 
 	/* ---------- 输出 ---------- */
 	const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
