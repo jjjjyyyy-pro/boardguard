@@ -123,6 +123,20 @@ lceda-pro CLI (bridge 4.1.123)
 | 板框未绘制 | 提示 | —（跳过板边检查） |
 | 板框不闭合 | 阻断 | ≥3 段 |
 
+## 多模型交叉验证
+
+同一份结论交给多个模型独立判断「不改直接下单会怎样」，再与规则表比对——
+量化一致性，而不是拿几段措辞不同的文字说都挺好。
+
+```
+node src/explain.js out/demo.report.json      # 生成结论
+node src/multimodel.js out/demo.explain.json  # 多模型验证 → out/multimodel.html
+```
+
+实测（缺陷板 8 条）：deepseek-chat 与规则一致 6/8，deepseek-reasoner 5/8。
+分歧中有一条暴露了**规则表本身偏严**（0.1mm 线宽判做不出来，实际更像需加价），
+已列为待优化项 —— 详见 [docs/MULTIMODEL.md](docs/MULTIMODEL.md)。
+
 ## 测试案例（`npm test` 自动核对）
 
 四个案例的输入都是**真实 EDA 工程读回的几何**（最后一个除外，用于无 EDA 环境验证）。

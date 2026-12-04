@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>BoardGuard 多模型交叉验证</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2328;margin:0;padding:32px}
+.wrap{max-width:960px;margin:0 auto}
+h1{font-size:22px;margin:0 0 6px}
+.sub{color:#656d76;font-size:13px;margin-bottom:22px}
+.cards{display:flex;gap:12px;margin-bottom:22px}
+.card{flex:1;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px}
+.card .n{font-size:24px;font-weight:600}
+.card .l{font-size:12px;color:#656d76;margin-top:2px}
+table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #e5e7eb;border-radius:10px;overflow:hidden;font-size:13px}
+th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #eef0f3;vertical-align:top}
+th{background:#fafbfc;font-weight:600;font-size:12px;color:#57606a}
+td.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#656d76}
+.ok{color:#1a7f37;font-weight:600}
+.bad{color:#d93025;font-weight:600}
+.legend{margin-top:14px;font-size:12px;color:#656d76;line-height:1.7}
+</style></head><body><div class="wrap">
+<h1>多模型交叉验证</h1>
+<div class="sub">同一份 DFM 结论，交给 2 个模型独立判断「不改直接下单工厂会怎么处理」，再与规则表比对 ｜ 2026-12-04 10:56:50</div>
+
+<div class="cards">
+  <div class="card"><div class="n">8</div><div class="l">参与验证的问题</div></div>
+  <div class="card"><div class="n">2</div><div class="l">模型数</div></div>
+  <div class="card"><div class="n">3</div><div class="l">模型之间判断一致的条目</div></div>
+  <div class="card"><div class="n">0</div><div class="l">全部模型都与规则表一致的条目</div></div>
+</div>
+
+<table>
+<tr><th>#</th><th>规则 / 实测</th><th>规则判定</th><th>deepseek-chat</th><th>deepseek-reasoner</th><th>一致</th></tr>
+<tr>
+  <td>1</td>
+  <td><b>最小线宽</b><div class="mono">线宽 0.1mm &lt; 工艺下限 0.127mm</div></td>
+  <td class="mono">A · 必须改：不改做不出来，或做出来是坏板</td>
+  <td class="ok">A</td><td class="bad">B</td>
+  <td>undefined/2</td>
+</tr><tr>
+  <td>2</td>
+  <td><b>最小线宽</b><div class="mono">线宽 0.1mm &lt; 工艺下限 0.127mm</div></td>
+  <td class="mono">A · 必须改：不改做不出来，或做出来是坏板</td>
+  <td class="ok">A</td><td class="bad">B</td>
+  <td>undefined/2</td>
+</tr><tr>
+  <td>3</td>
+  <td><b>最小线宽</b><div class="mono">线宽 0.1mm &lt; 工艺下限 0.127mm</div></td>
+  <td class="mono">A · 必须改：不改做不出来，或做出来是坏板</td>
+  <td class="ok">A</td><td class="bad">B</td>
+  <td>undefined/2</td>
+</tr><tr>
+  <td>4</td>
+  <td><b>最小孔环</b><div class="mono">孔环单边 0.023mm &lt; 要求 0.13mm</div></td>
+  <td class="mono">A · 必须改：不改做不出来，或做出来是坏板</td>
+  <td class="ok">A</td><td class="ok">A</td>
+  <td>undefined/2</td>
+</tr><tr>
+  <td>5</td>
+  <td><b>最小孔环</b><div class="mono">孔环单边 0.005mm &lt; 要求 0.13mm</div></td>
+  <td class="mono">A · 必须改：不改做不出来，或做出来是坏板</td>
+  <td class="ok">A</td><td class="ok">A</td>
+  <td>undefined/2</td>
+</tr><tr>
+  <td>6</td>
+  <td><b>最小间距</b><div class="mono">两条 TOP 走线边到边间距 -0.020mm &lt; 要求 0.127mm（实际已重叠/短路）</div></td>
+  <td class="mono">A · 必须改：不改做不出来，或做出来是坏板</td>
+  <td class="ok">A</td><td class="ok">A</td>
+  <td>undefined/2</td>
+</tr><tr>
+  <td>7</td>
+  <td><b>最小过孔孔径</b><div class="mono">过孔孔径 0.1524mm &lt; 下限 0.2mm</div></td>
+  <td class="mono">B · 要加价：能做，但必须换更贵的工艺档</td>
+  <td class="bad">A</td><td class="ok">B</td>
+  <td>undefined/2</td>
+</tr><tr>
+  <td>8</td>
+  <td><b>板框未绘制</b><div class="mono">工程里没有检测到板框，板边距离检查已跳过</div></td>
+  <td class="mono">C · 需确认：工程会代改或要你确认后才能做</td>
+  <td class="bad">A</td><td class="ok">C</td>
+  <td>undefined/2</td>
+</tr>
+</table>
+
+<div class="legend">
+<b>A</b> 工厂拒单 ｜ <b>B</b> 强制加价 ｜ <b>C</b> 工程代改/需确认 ｜ <b>D</b> 无影响<br>
+「规则判定」列来自规则表（可复现、可审计）；模型列是各模型的独立判断。<br>
+各模型与规则一致率：deepseek-chat 6/8 ｜ deepseek-reasoner 5/8
+
+</div>
+</div></body></html>

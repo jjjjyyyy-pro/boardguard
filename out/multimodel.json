@@ -1,0 +1,141 @@
+{
+  "generatedAt": "2026-12-04T10:56:50.795Z",
+  "models": [
+    "deepseek-chat",
+    "deepseek-reasoner"
+  ],
+  "rows": [
+    {
+      "no": 1,
+      "rule": "TRACK_MIN_WIDTH",
+      "nickname": "最小线宽",
+      "fact": "线宽 0.1mm < 工艺下限 0.127mm",
+      "expected": "A",
+      "level": "blocked",
+      "idx": 0,
+      "answers": [
+        "A",
+        "B"
+      ],
+      "agreeWithRule": 1,
+      "unanimous": false
+    },
+    {
+      "no": 2,
+      "rule": "TRACK_MIN_WIDTH",
+      "nickname": "最小线宽",
+      "fact": "线宽 0.1mm < 工艺下限 0.127mm",
+      "expected": "A",
+      "level": "blocked",
+      "idx": 1,
+      "answers": [
+        "A",
+        "B"
+      ],
+      "agreeWithRule": 1,
+      "unanimous": false
+    },
+    {
+      "no": 3,
+      "rule": "TRACK_MIN_WIDTH",
+      "nickname": "最小线宽",
+      "fact": "线宽 0.1mm < 工艺下限 0.127mm",
+      "expected": "A",
+      "level": "blocked",
+      "idx": 2,
+      "answers": [
+        "A",
+        "B"
+      ],
+      "agreeWithRule": 1,
+      "unanimous": false
+    },
+    {
+      "no": 4,
+      "rule": "VIA_MIN_ANNULAR_RING",
+      "nickname": "最小孔环",
+      "fact": "孔环单边 0.023mm < 要求 0.13mm",
+      "expected": "A",
+      "level": "blocked",
+      "idx": 3,
+      "answers": [
+        "A",
+        "A"
+      ],
+      "agreeWithRule": 2,
+      "unanimous": true
+    },
+    {
+      "no": 5,
+      "rule": "VIA_MIN_ANNULAR_RING",
+      "nickname": "最小孔环",
+      "fact": "孔环单边 0.005mm < 要求 0.13mm",
+      "expected": "A",
+      "level": "blocked",
+      "idx": 4,
+      "answers": [
+        "A",
+        "A"
+      ],
+      "agreeWithRule": 2,
+      "unanimous": true
+    },
+    {
+      "no": 6,
+      "rule": "CLEARANCE_MIN",
+      "nickname": "最小间距",
+      "fact": "两条 TOP 走线边到边间距 -0.020mm < 要求 0.127mm（实际已重叠/短路）",
+      "expected": "A",
+      "level": "blocked",
+      "idx": 5,
+      "answers": [
+        "A",
+        "A"
+      ],
+      "agreeWithRule": 2,
+      "unanimous": true
+    },
+    {
+      "no": 7,
+      "rule": "VIA_MIN_DRILL",
+      "nickname": "最小过孔孔径",
+      "fact": "过孔孔径 0.1524mm < 下限 0.2mm",
+      "expected": "B",
+      "level": "extra",
+      "idx": 6,
+      "answers": [
+        "A",
+        "B"
+      ],
+      "agreeWithRule": 1,
+      "unanimous": false
+    },
+    {
+      "no": 8,
+      "rule": "OUTLINE_MISSING",
+      "nickname": "板框未绘制",
+      "fact": "工程里没有检测到板框，板边距离检查已跳过",
+      "expected": "C",
+      "level": "confirm",
+      "idx": 7,
+      "answers": [
+        "A",
+        "C"
+      ],
+      "agreeWithRule": 1,
+      "unanimous": false
+    }
+  ],
+  "perModel": [
+    {
+      "model": "deepseek-chat",
+      "agreement": 6,
+      "total": 8
+    },
+    {
+      "model": "deepseek-reasoner",
+      "agreement": 5,
+      "total": 8
+    }
+  ]
+}
