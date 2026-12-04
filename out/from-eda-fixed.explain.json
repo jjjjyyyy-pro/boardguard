@@ -1,0 +1,31 @@
+{
+  "engine": "deepseek-chat",
+  "project": "PCB1",
+  "generatedAt": "2026-12-04T09:39:37.664Z",
+  "verdict": "BLOCKED",
+  "costSummary": {
+    "blocked": 1,
+    "extra": 0,
+    "confirm": 0,
+    "payableRisk": true
+  },
+  "issues": [
+    {
+      "rule": "OUTLINE_CLOSED",
+      "nickname": "板框有效性",
+      "severity": "error",
+      "item": "boardOutline",
+      "message": "板框只有 0 个顶点，无法构成闭合外形",
+      "location": "-",
+      "suggestion": "补全板框为闭合多段线",
+      "why": "板框不闭合或段数不足会被 CAM 拒单",
+      "plainWhy": "板框没闭合，工厂做不出外形，铣边路径算不出来，板子根本投不了产。",
+      "howToFix": "在板框层用闭合多段线重画外形，首尾点重合，别留缺口。",
+      "cost": {
+        "level": "blocked",
+        "text": "不改直接拒单，工程连拼板和铣边程序都生成不了。"
+      },
+      "priority": 1
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "generatedAt": "2026-12-04T09:38:18.701Z",
+  "board": "cases/from-eda.json",
+  "autoFixable": 6,
+  "manualRequired": 1,
+  "actions": [
+    {
+      "kind": "line.width",
+      "id": "7ed169dc24385114",
+      "layer": "TOP",
+      "from": 0.1,
+      "to": 0.25,
+      "rule": "TRACK_MIN_WIDTH",
+      "why": "线宽 0.1mm 低于工艺下限 0.127mm，加到 0.25mm 可留足蚀刻余量且不加价"
+    },
+    {
+      "kind": "line.width",
+      "id": "41772765a58f683c",
+      "layer": "TOP",
+      "from": 0.1,
+      "to": 0.25,
+      "rule": "TRACK_MIN_WIDTH",
+      "why": "线宽 0.1mm 低于工艺下限 0.127mm，加到 0.25mm 可留足蚀刻余量且不加价"
+    },
+    {
+      "kind": "line.width",
+      "id": "e7a2467b1ed41162",
+      "layer": "TOP",
+      "from": 0.1,
+      "to": 0.25,
+      "rule": "TRACK_MIN_WIDTH",
+      "why": "线宽 0.1mm 低于工艺下限 0.127mm，加到 0.25mm 可留足蚀刻余量且不加价"
+    },
+    {
+      "kind": "line.moveY",
+      "id": "e7a2467b1ed41162",
+      "layer": "TOP",
+      "from": 20.08,
+      "to": 20.427,
+      "dy": 0.347,
+      "rule": "CLEARANCE_MIN",
+      "why": "与 41772765 边到边仅 -0.17mm（低于 0.127mm），沿 Y 向平移 0.347mm 让出间距"
+    },
+    {
+      "kind": "via.resize",
+      "id": "8070cca196968561",
+      "from": {
+        "drill": 0.1524,
+        "pad": 0.1981
+      },
+      "to": {
+        "drill": 0.3,
+        "pad": 0.6
+      },
+      "rule": "VIA_MIN_DRILL",
+      "why": "孔径 0.1524mm 低于 0.2mm，改为 0.3mm，同时焊盘给到 0.6mm 保证孔环"
+    },
+    {
+      "kind": "via.resize",
+      "id": "6941897065f1b9f6",
+      "from": {
+        "drill": 0.2997,
+        "pad": 0.3099
+      },
+      "to": {
+        "drill": 0.2997,
+        "pad": 0.6
+      },
+      "rule": "VIA_MIN_ANNULAR_RING",
+      "why": "孔环仅 0.005mm 低于 0.13mm，焊盘 0.3099mm → 0.6mm"
+    }
+  ],
+  "manual": [
+    {
+      "rule": "OUTLINE_CLOSED",
+      "why": "板框缺失，扩展 API 没有提供板框折线的创建接口（PCB_PrimitivePolyline 未开放）",
+      "how": "在 EDA 里用「板框层 → 折线」画一圈闭合外形，尺寸即为成品尺寸"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "project": "PCB1",
+  "generatedAt": "2026-12-04T09:39:32.984Z",
+  "rulesVersion": "0.1.0",
+  "summary": {
+    "total": 1,
+    "errors": 1,
+    "warnings": 0,
+    "verdict": "BLOCKED",
+    "verdictText": "存在会导致做不出来或强制加价的问题，建议修改后再下单"
+  },
+  "issues": [
+    {
+      "rule": "OUTLINE_CLOSED",
+      "nickname": "板框有效性",
+      "severity": "error",
+      "item": "boardOutline",
+      "message": "板框只有 0 个顶点，无法构成闭合外形",
+      "location": "-",
+      "suggestion": "补全板框为闭合多段线",
+      "why": "板框不闭合或段数不足会被 CAM 拒单"
+    }
+  ]
+}

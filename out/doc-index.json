@@ -1,0 +1,130 @@
+{
+  "PCB_Dfm": {
+    "ok": true,
+    "entries": 3
+  },
+  "IPCB_DfmRule": {
+    "ok": true,
+    "entries": 7
+  },
+  "IPCB_DfmCheckOptions": {
+    "ok": true,
+    "entries": 1
+  },
+  "IPCB_DfmCheckResult": {
+    "ok": true,
+    "entries": 3
+  },
+  "IPCB_DfmIssue": {
+    "ok": true,
+    "entries": 10
+  },
+  "IPCB_DfmAvailability": {
+    "ok": true,
+    "entries": 3
+  },
+  "PCB_Drc": {
+    "ok": true,
+    "entries": 44
+  },
+  "IPCB_DrcViolation": {
+    "ok": true,
+    "entries": 12
+  },
+  "IPCB_DrcResult": {
+    "ok": true,
+    "entries": 6
+  },
+  "PCB_Document": {
+    "ok": true,
+    "entries": 33
+  },
+  "PCB_Layer": {
+    "ok": true,
+    "entries": 15
+  },
+  "IPCB_LayerItem": {
+    "ok": true,
+    "entries": 9
+  },
+  "IPCB_Stackup": {
+    "ok": true,
+    "entries": 3
+  },
+  "IPCB_StackupLayer": {
+    "ok": true,
+    "entries": 10
+  },
+  "PCB_Primitive": {
+    "ok": true,
+    "entries": 3
+  },
+  "IPCB_Primitive": {
+    "ok": true,
+    "entries": 8
+  },
+  "IPCB_FindPrimitivesOptions": {
+    "ok": true,
+    "entries": 7
+  },
+  "IPCB_PrimitiveSummary": {
+    "ok": true,
+    "entries": 8
+  },
+  "PCB_PrimitiveLine": {
+    "ok": true,
+    "entries": 6
+  },
+  "IPCB_PrimitiveLine": {
+    "ok": true,
+    "entries": 26
+  },
+  "PCB_PrimitiveVia": {
+    "ok": true,
+    "entries": 6
+  },
+  "IPCB_PrimitiveVia": {
+    "ok": true,
+    "entries": 27
+  },
+  "PCB_PrimitivePad": {
+    "ok": true,
+    "entries": 6
+  },
+  "IPCB_PrimitivePad": {
+    "ok": true,
+    "entries": 41
+  },
+  "TPCB_PrimitivePadHole": {
+    "ok": true,
+    "entries": 0
+  },
+  "PCB_PrimitiveComponent": {
+    "ok": true,
+    "entries": 10
+  },
+  "IPCB_PrimitiveComponent": {
+    "ok": true,
+    "entries": 42
+  },
+  "PCB_Net": {
+    "ok": true,
+    "entries": 16
+  },
+  "IPCB_NetInfo": {
+    "ok": true,
+    "entries": 3
+  },
+  "DMT_Project": {
+    "ok": true,
+    "entries": 14
+  },
+  "DMT_Pcb": {
+    "ok": true,
+    "entries": 7
+  },
+  "DMT_Board": {
+    "ok": true,
+    "entries": 7
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "project": "sample-bad-board",
+  "generatedAt": "2026-12-04T05:11:52.367Z",
+  "rulesVersion": "0.1.0",
+  "summary": {
+    "total": 5,
+    "errors": 4,
+    "warnings": 1,
+    "verdict": "BLOCKED",
+    "verdictText": "存在会导致做不出来或强制加价的问题，建议修改后再下单"
+  },
+  "issues": [
+    {
+      "rule": "TRACK_MIN_WIDTH",
+      "nickname": "最小线宽",
+      "severity": "error",
+      "item": "T2",
+      "message": "线宽 0.1mm < 工艺下限 0.127mm",
+      "location": "10,20 (L1)",
+      "suggestion": "加宽到 ≥0.127mm；若电流较大建议 ≥0.25mm",
+      "why": "低于工艺下限会直接做不出来，或被迫升级到更贵的工艺档"
+    },
+    {
+      "rule": "EDGE_CLEARANCE",
+      "nickname": "铜到板边距离",
+      "severity": "error",
+      "item": "T3",
+      "message": "铜皮距板边 0.050mm < 要求 0.2mm",
+      "location": "0.05,30",
+      "suggestion": "把该对象向板内移动，或修改板框让出铣边余量",
+      "why": "铣边公差会切到铜皮，导致短路或露铜"
+    },
+    {
+      "rule": "VIA_MIN_ANNULAR_RING",
+      "nickname": "最小孔环",
+      "severity": "error",
+      "item": "V2",
+      "message": "孔环单边 0.050mm < 要求 0.13mm",
+      "location": "25,15",
+      "suggestion": "加大焊盘到 ≥0.46mm，或减小孔径",
+      "why": "孔环不足在钻孔偏移时会破环，造成开路"
+    },
+    {
+      "rule": "VIA_MIN_DRILL",
+      "nickname": "最小过孔孔径",
+      "severity": "error",
+      "item": "V3",
+      "message": "过孔孔径 0.15mm < 下限 0.2mm",
+      "location": "60,20",
+      "suggestion": "改为 ≥0.2mm；若必须用更小孔需走高阶工艺并加价",
+      "why": "孔径过小钻孔成本上升且良率下降"
+    },
+    {
+      "rule": "SILK_ON_PAD",
+      "nickname": "丝印压焊盘",
+      "severity": "warning",
+      "item": "S1",
+      "message": "丝印与焊盘 P1 间距 0.000mm < 0.15mm",
+      "location": "30,40.1",
+      "suggestion": "把丝印文字移开，或让 ENGINEER 在 CAM 阶段裁掉压焊盘部分",
+      "why": "丝印油墨落在焊盘上会影响焊接，通常需要工程删除"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>BoardGuard 闭环复核报告</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2328;margin:0;padding:32px}
+.wrap{max-width:920px;margin:0 auto}
+h1{font-size:23px;margin:0 0 6px}
+.sub{color:#656d76;font-size:13px;margin-bottom:22px}
+.flow{display:flex;align-items:center;gap:10px;margin-bottom:22px;flex-wrap:wrap}
+.pill{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 16px;min-width:118px}
+.pill .n{font-size:22px;font-weight:600}
+.pill .l{font-size:12px;color:#656d76}
+.arrow{color:#8b949e;font-size:18px}
+h2{font-size:15px;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid #e5e7eb}
+.item{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.item .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:13px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;color:#fff}
+.mono{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:#656d76}
+.small{font-size:12.5px;color:#3d444d;margin-top:6px;line-height:1.5}
+.ok{color:#1a7f37;font-weight:600}
+.foot{margin-top:26px;font-size:12px;color:#656d76;text-align:center}
+</style></head><body><div class="wrap">
+<h1>BoardGuard 闭环复核</h1>
+<div class="sub">PCB1 ｜ 修改前 → 自动修复 → 二次复核 ｜ 2026-12-04 09:39:52</div>
+
+<div class="flow">
+  <div class="pill"><div class="n" style="color:#d93025">8</div><div class="l">修改前问题</div></div>
+  <div class="arrow">→</div>
+  <div class="pill"><div class="n" style="color:#1a7f37">7</div><div class="l">自动修掉</div></div>
+  <div class="arrow">→</div>
+  <div class="pill"><div class="n" style="color:#8250df">1</div><div class="l">剩余（需人工）</div></div>
+</div>
+
+<h2>已自动修复（7）</h2>
+<div class="item">
+  <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小线宽</b><span class="mono">7ed169dc24385114</span></div>
+  <div class="small"><b>原来：</b>线宽 0.1mm &lt; 工艺下限 0.127mm</div>
+  <div class="small"><b>改法：</b>把这条线宽从 0.1mm 改成 0.15mm 以上。</div>
+</div><div class="item">
+  <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小线宽</b><span class="mono">41772765a58f683c</span></div>
+  <div class="small"><b>原来：</b>线宽 0.1mm &lt; 工艺下限 0.127mm</div>
+  <div class="small"><b>改法：</b>把这条线宽从 0.1mm 改成 0.15mm 以上。</div>
+</div><div class="item">
+  <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小线宽</b><span class="mono">e7a2467b1ed41162</span></div>
+  <div class="small"><b>原来：</b>线宽 0.1mm &lt; 工艺下限 0.127mm</div>
+  <div class="small"><b>改法：</b>把这条线宽从 0.1mm 改成 0.15mm 以上。</div>
+</div><div class="item">
+  <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小孔环</b><span class="mono">8070cca196968561</span></div>
+  <div class="small"><b>原来：</b>孔环单边 0.023mm &lt; 要求 0.13mm</div>
+  <div class="small"><b>改法：</b>把过孔焊盘直径加大，保证单边孔环不小于 0.15mm。</div>
+</div><div class="item">
+  <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小孔环</b><span class="mono">6941897065f1b9f6</span></div>
+  <div class="small"><b>原来：</b>孔环单边 0.005mm &lt; 要求 0.13mm</div>
+  <div class="small"><b>改法：</b>把过孔焊盘直径加大，保证单边孔环不小于 0.15mm。</div>
+</div><div class="item">
+  <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小间距</b><span class="mono">41772765a58f683c~e7a2467b1ed41162</span></div>
+  <div class="small"><b>原来：</b>两条 TOP 走线边到边间距 -0.020mm &lt; 要求 0.127mm（实际已重叠/短路）</div>
+  <div class="small"><b>改法：</b>把这两条走线拉开，边到边间距做到 0.15mm 以上。</div>
+</div><div class="item">
+  <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小过孔孔径</b><span class="mono">8070cca196968561</span></div>
+  <div class="small"><b>原来：</b>过孔孔径 0.1524mm &lt; 下限 0.2mm</div>
+  <div class="small"><b>改法：</b>把过孔孔径从 0.15mm 改成 0.3mm。</div>
+</div>
+
+<h2>仍需人工处理（1）</h2>
+<div class="item">
+  <div class="top"><span class="tag" style="background:#d93025">必须改</span><b>板框有效性</b><span class="mono">boardOutline</span></div>
+  <div class="small"><b>为什么：</b>板框没闭合，工厂做不出外形，铣边路径算不出来，板子根本投不了产。</div>
+  <div class="small"><b>怎么处理：</b>在板框层用闭合多段线重画外形，首尾点重合，别留缺口。</div>
+  <div class="small"><b>不改的后果：</b>不改直接拒单，工程连拼板和铣边程序都生成不了。</div>
+</div>
+
+<div class="foot">BoardGuard · 规则判定 + AI 解释 + 自动修复规划 + 二次复核 ｜ 数据来自嘉立创EDA 真实工程</div>
+</div></body></html>
