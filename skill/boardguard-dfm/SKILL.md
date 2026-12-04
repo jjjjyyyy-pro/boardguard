@@ -69,6 +69,26 @@ node src/compare.js out/<case>.explain.json out/after.report.explain.json
 **执行前必须向用户确认**：这一步会真的修改工程里的图元。
 把 `fix-plan.json` 里的动作列表展示给用户，得到同意后再执行。
 
+## 自然语言改板（Agent 入口）
+
+用户不想说参数、只想说需求时，用这个：
+
+```bash
+node src/agent.js "把不达标的孔环和细线都改到合规" cases/current.json
+node src/agent.js "电源线加粗到 0.5mm" cases/current.json
+```
+
+内部是一条完整的 Agent 回路：**理解意图 → 读现状 → 产出操作计划 → 本地安全校验 → 生成可执行脚本**。
+
+三条护栏（模型说了不算，本地校验说了算）：
+
+1. 图元 id 必须是板子上真实存在的，模型编造的 id 会被拒
+2. 取值不许卡在工艺下限上：默认按推荐值给（线宽 0.25 / 孔径 0.3 / 孔环 0.15），
+   低于下限的会被自动抬到下限并记录在 `safetyNotes`
+3. 单次位移超过 50mm、线宽超过 5mm 这类明显理解错误的操作直接拒绝
+
+执行前把 `out/nl-plan.json` 里的操作列表给用户看，得到确认再跑 `bin/run-nl.cmd`。
+
 ## 硬规矩（不要违反）
 
 1. **成本等级由规则表决定，不要让模型自己判断**。等级只取四个值：
