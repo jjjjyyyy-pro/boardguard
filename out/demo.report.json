@@ -1,0 +1,94 @@
+{
+  "project": "PCB1",
+  "generatedAt": "2026-12-04T10:52:18.540Z",
+  "rulesVersion": "0.3.0",
+  "summary": {
+    "total": 8,
+    "errors": 7,
+    "warnings": 0,
+    "verdict": "BLOCKED",
+    "verdictText": "存在会导致做不出来或强制加价的问题，建议修改后再下单"
+  },
+  "issues": [
+    {
+      "rule": "OUTLINE_MISSING",
+      "nickname": "板框未绘制",
+      "severity": "info",
+      "item": "boardOutline",
+      "message": "工程里没有检测到板框，板边距离检查已跳过",
+      "location": "-",
+      "suggestion": "在板框层绘制一圈闭合外形（扩展 API 不提供板框绘制，需在编辑器里手工画）",
+      "why": "没有板框就没有成品尺寸，板边距离检查也无法进行；下单前必须补画"
+    },
+    {
+      "rule": "TRACK_MIN_WIDTH",
+      "nickname": "最小线宽",
+      "severity": "error",
+      "item": "7ed169dc24385114",
+      "message": "线宽 0.1mm < 工艺下限 0.127mm",
+      "location": "10,15 (TOP)",
+      "suggestion": "加宽到 ≥0.127mm；若电流较大建议 ≥0.25mm",
+      "why": "低于工艺下限会直接做不出来，或被迫升级到更贵的工艺档"
+    },
+    {
+      "rule": "TRACK_MIN_WIDTH",
+      "nickname": "最小线宽",
+      "severity": "error",
+      "item": "41772765a58f683c",
+      "message": "线宽 0.1mm < 工艺下限 0.127mm",
+      "location": "10,20 (TOP)",
+      "suggestion": "加宽到 ≥0.127mm；若电流较大建议 ≥0.25mm",
+      "why": "低于工艺下限会直接做不出来，或被迫升级到更贵的工艺档"
+    },
+    {
+      "rule": "TRACK_MIN_WIDTH",
+      "nickname": "最小线宽",
+      "severity": "error",
+      "item": "e7a2467b1ed41162",
+      "message": "线宽 0.1mm < 工艺下限 0.127mm",
+      "location": "10,20.08 (TOP)",
+      "suggestion": "加宽到 ≥0.127mm；若电流较大建议 ≥0.25mm",
+      "why": "低于工艺下限会直接做不出来，或被迫升级到更贵的工艺档"
+    },
+    {
+      "rule": "VIA_MIN_DRILL",
+      "nickname": "最小过孔孔径",
+      "severity": "error",
+      "item": "8070cca196968561",
+      "message": "过孔孔径 0.1524mm < 下限 0.2mm",
+      "location": "35,10",
+      "suggestion": "改为 ≥0.2mm；若必须用更小孔需走高阶工艺并加价",
+      "why": "孔径过小钻孔成本上升且良率下降"
+    },
+    {
+      "rule": "VIA_MIN_ANNULAR_RING",
+      "nickname": "最小孔环",
+      "severity": "error",
+      "item": "8070cca196968561",
+      "message": "孔环单边 0.023mm < 要求 0.13mm",
+      "location": "35,10",
+      "suggestion": "加大焊盘到 ≥0.41mm，或减小孔径",
+      "why": "孔环不足在钻孔偏移时会破环，造成开路"
+    },
+    {
+      "rule": "VIA_MIN_ANNULAR_RING",
+      "nickname": "最小孔环",
+      "severity": "error",
+      "item": "6941897065f1b9f6",
+      "message": "孔环单边 0.005mm < 要求 0.13mm",
+      "location": "35,20",
+      "suggestion": "加大焊盘到 ≥0.56mm，或减小孔径",
+      "why": "孔环不足在钻孔偏移时会破环，造成开路"
+    },
+    {
+      "rule": "CLEARANCE_MIN",
+      "nickname": "最小间距",
+      "severity": "error",
+      "item": "41772765a58f683c~e7a2467b1ed41162",
+      "message": "两条 TOP 走线边到边间距 -0.020mm < 要求 0.127mm（实际已重叠/短路）",
+      "location": "10,20 ~ 10,20.08",
+      "suggestion": "把其中一条平移让出 ≥0.127mm 间距；两条同网络可考虑合并为一条粗线",
+      "why": "蚀刻精度不足会导致短路或断线"
+    }
+  ]
+}

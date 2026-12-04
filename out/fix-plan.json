@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-04T09:38:18.701Z",
-  "board": "cases/from-eda.json",
+  "generatedAt": "2026-12-04T10:52:23.689Z",
+  "board": "cases/demo.json",
   "autoFixable": 6,
   "manualRequired": 1,
   "actions": [

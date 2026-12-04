@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>DFM 预检报告 - PCB1</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2328;margin:0;padding:32px}
+.wrap{max-width:880px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:#656d76;font-size:13px;margin-bottom:24px}
+.summary{display:flex;gap:12px;margin-bottom:24px}
+.card{flex:1;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px}
+.card .n{font-size:26px;font-weight:600}
+.card .l{font-size:12px;color:#656d76;margin-top:2px}
+.verdict{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #1a7f37;border-radius:10px;padding:14px 16px;margin-bottom:24px}
+.issue{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.issue h3{margin:0 0 6px;font-size:14px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;color:#fff;margin-right:8px;vertical-align:1px}
+.meta{font-size:12px;color:#656d76;margin:4px 0}
+.fix{font-size:13px;margin-top:8px;padding-top:8px;border-top:1px dashed #e5e7eb}
+.fix b{color:#0b6b3a}
+</style></head><body><div class="wrap">
+<h1>可制造性预检报告</h1>
+<div class="sub">工程：PCB1 ｜ 规则库 v0.3.0 ｜ 2026-12-04 10:52:24</div>
+<div class="summary">
+  <div class="card"><div class="n">1</div><div class="l">问题总数</div></div>
+  <div class="card"><div class="n" style="color:#d93025">0</div><div class="l">阻断级</div></div>
+  <div class="card"><div class="n" style="color:#e37400">0</div><div class="l">风险级</div></div>
+</div>
+<div class="verdict"><b>结论：PASS</b> — 几何工艺全部达标；但板框尚未绘制，补上后才能下单</div>
+<div class="issue">
+  <h3><span class="tag" style="background:#1a73e8">提示</span>板框未绘制 · boardOutline</h3>
+  <div class="meta">工程里没有检测到板框，板边距离检查已跳过</div>
+  <div class="meta">位置：-</div>
+  <div class="fix"><b>建议：</b>在板框层绘制一圈闭合外形（扩展 API 不提供板框绘制，需在编辑器里手工画）<br><span style="color:#656d76">为什么：没有板框就没有成品尺寸，板边距离检查也无法进行；下单前必须补画</span></div>
+</div>
+</div></body></html>

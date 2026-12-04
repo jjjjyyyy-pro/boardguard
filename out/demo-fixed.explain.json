@@ -1,0 +1,31 @@
+{
+  "engine": "deepseek-chat",
+  "project": "PCB1",
+  "generatedAt": "2026-12-04T10:52:25.406Z",
+  "verdict": "PASS",
+  "costSummary": {
+    "blocked": 0,
+    "extra": 0,
+    "confirm": 1,
+    "payableRisk": false
+  },
+  "issues": [
+    {
+      "rule": "OUTLINE_MISSING",
+      "nickname": "板框未绘制",
+      "severity": "info",
+      "item": "boardOutline",
+      "message": "工程里没有检测到板框，板边距离检查已跳过",
+      "location": "-",
+      "suggestion": "在板框层绘制一圈闭合外形（扩展 API 不提供板框绘制，需在编辑器里手工画）",
+      "why": "没有板框就没有成品尺寸，板边距离检查也无法进行；下单前必须补画",
+      "plainWhy": "没有板框，工厂不知道板子多大、从哪切，做出来外形全错，装不进外壳。",
+      "howToFix": "在机械层或板框层画闭合外形线，尺寸按结构图给的实际长宽。",
+      "cost": {
+        "level": "confirm",
+        "text": "工厂会退单，等补板框才能排产，交期直接往后拖。"
+      },
+      "priority": 2
+    }
+  ]
+}

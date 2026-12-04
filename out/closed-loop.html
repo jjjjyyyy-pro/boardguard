@@ -20,7 +20,7 @@ h2{font-size:15px;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid 
 .foot{margin-top:26px;font-size:12px;color:#656d76;text-align:center}
 </style></head><body><div class="wrap">
 <h1>BoardGuard 闭环复核</h1>
-<div class="sub">PCB1 ｜ 修改前 → 自动修复 → 二次复核 ｜ 2026-12-04 10:01:11</div>
+<div class="sub">PCB1 ｜ 修改前 → 自动修复 → 二次复核 ｜ 2026-12-04 10:52:25</div>
 
 <div class="flow">
   <div class="pill"><div class="n" style="color:#d93025">8</div><div class="l">修改前问题</div></div>
@@ -34,23 +34,23 @@ h2{font-size:15px;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid 
 <div class="item">
   <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小线宽</b><span class="mono">7ed169dc24385114</span></div>
   <div class="small"><b>原来：</b>线宽 0.1mm &lt; 工艺下限 0.127mm</div>
-  <div class="small"><b>改法：</b>把这条走线宽度从 0.1mm 改成 0.15mm 以上。</div>
+  <div class="small"><b>改法：</b>把这条线宽从 0.1mm 改成 0.15mm 以上。</div>
 </div><div class="item">
   <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小线宽</b><span class="mono">41772765a58f683c</span></div>
   <div class="small"><b>原来：</b>线宽 0.1mm &lt; 工艺下限 0.127mm</div>
-  <div class="small"><b>改法：</b>把这条走线宽度从 0.1mm 改成 0.15mm 以上。</div>
+  <div class="small"><b>改法：</b>把这条线宽从 0.1mm 改成 0.15mm 以上。</div>
 </div><div class="item">
   <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小线宽</b><span class="mono">e7a2467b1ed41162</span></div>
   <div class="small"><b>原来：</b>线宽 0.1mm &lt; 工艺下限 0.127mm</div>
-  <div class="small"><b>改法：</b>把这条走线宽度从 0.1mm 改成 0.15mm 以上。</div>
+  <div class="small"><b>改法：</b>把这条线宽从 0.1mm 改成 0.15mm 以上。</div>
 </div><div class="item">
   <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小孔环</b><span class="mono">8070cca196968561</span></div>
   <div class="small"><b>原来：</b>孔环单边 0.023mm &lt; 要求 0.13mm</div>
-  <div class="small"><b>改法：</b>把过孔焊盘直径加大，保证单边孔环 0.15mm 以上。</div>
+  <div class="small"><b>改法：</b>把过孔焊盘单边加大到孔外 0.15mm 以上。</div>
 </div><div class="item">
   <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小孔环</b><span class="mono">6941897065f1b9f6</span></div>
   <div class="small"><b>原来：</b>孔环单边 0.005mm &lt; 要求 0.13mm</div>
-  <div class="small"><b>改法：</b>把过孔焊盘直径加大，保证单边孔环 0.15mm 以上。</div>
+  <div class="small"><b>改法：</b>把过孔焊盘单边加大到孔外 0.15mm 以上。</div>
 </div><div class="item">
   <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小间距</b><span class="mono">41772765a58f683c~e7a2467b1ed41162</span></div>
   <div class="small"><b>原来：</b>两条 TOP 走线边到边间距 -0.020mm &lt; 要求 0.127mm（实际已重叠/短路）</div>
@@ -58,15 +58,15 @@ h2{font-size:15px;margin:26px 0 10px;padding-bottom:6px;border-bottom:1px solid 
 </div><div class="item">
   <div class="top"><span class="tag" style="background:#1a7f37">已修</span><b>最小过孔孔径</b><span class="mono">8070cca196968561</span></div>
   <div class="small"><b>原来：</b>过孔孔径 0.1524mm &lt; 下限 0.2mm</div>
-  <div class="small"><b>改法：</b>把这个过孔孔径从 0.15mm 改成 0.3mm。</div>
+  <div class="small"><b>改法：</b>把过孔孔径从 0.15mm 改成 0.3mm。</div>
 </div>
 
 <h2>仍需人工处理（1）</h2>
 <div class="item">
   <div class="top"><span class="tag" style="background:#8250df">需确认</span><b>板框未绘制</b><span class="mono">boardOutline</span></div>
-  <div class="small"><b>为什么：</b>没板框工厂不知道从哪切板，拼板、铣边全没法做，做出来尺寸全错。</div>
-  <div class="small"><b>怎么处理：</b>在机械层或板框层画一圈闭合外形线，线宽0.1mm，与板子实际尺寸一致。</div>
-  <div class="small"><b>不改的后果：</b>不改直接下单会被拒单，工厂无法排产，只能退回等你补板框。</div>
+  <div class="small"><b>为什么：</b>没有板框，工厂不知道板子多大、从哪切，做出来外形全错，装不进外壳。</div>
+  <div class="small"><b>怎么处理：</b>在机械层或板框层画闭合外形线，尺寸按结构图给的实际长宽。</div>
+  <div class="small"><b>不改的后果：</b>工厂会退单，等补板框才能排产，交期直接往后拖。</div>
 </div>
 
 <div class="foot">BoardGuard · 规则判定 + AI 解释 + 自动修复规划 + 二次复核 ｜ 数据来自嘉立创EDA 真实工程</div>
