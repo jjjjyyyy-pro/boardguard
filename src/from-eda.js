@@ -32,7 +32,37 @@ const viasRaw = geo.vias || [];
 const PROBE = lines.filter(l =>
 	l.StartX === 50 && l.StartY === 50 && l.EndX === 100 && l.LineWidth === 10);
 
+// 板框：layer 11 上的线段，按端点首尾相连拼成闭合多边形
+function buildOutline(segs) {
+	if (!segs.length) return [];
+	const key = p => p[0].toFixed(3) + ',' + p[1].toFixed(3);
+	const pool = segs.map(s => [s.points[0], s.points[1]]);
+	const used = new Set();
+	const first = pool[0];
+	const chain = [first[0], first[1]];
+	used.add(0);
+	for (let guard = 0; guard < pool.length * 2; guard++) {
+		const tail = chain[chain.length - 1];
+		if (key(tail) === key(chain[0]) && chain.length > 2) break;
+		let found = -1;
+		for (let i = 0; i < pool.length; i++) {
+			if (used.has(i)) continue;
+			if (key(pool[i][0]) === key(tail)) { found = i; chain.push(pool[i][1]); break; }
+			if (key(pool[i][1]) === key(tail)) { found = i; chain.push(pool[i][0]); break; }
+		}
+		if (found < 0) break;
+		used.add(found);
+	}
+	if (chain.length > 1 && key(chain[chain.length - 1]) === key(chain[0])) chain.pop();
+	return chain;
+}
+
+const outlineSegs = lines
+	.filter(l => l.Layer === 11)
+	.map(l => ({ id: l.PrimitiveId, points: [[toMm(l.StartX), toMm(l.StartY)], [toMm(l.EndX), toMm(l.EndY)]] }));
+
 const tracks = lines
+	.filter(l => l.Layer !== 11)
 	.filter(l => !(PROBE.length && l.PrimitiveId === PROBE[0].PrimitiveId))
 	.map(l => ({
 		id: l.PrimitiveId,
@@ -60,7 +90,7 @@ const board = {
 		readAt: new Date().toISOString(),
 		stackup: raw.stackup || null
 	},
-	boardOutline: [],
+	boardOutline: buildOutline(outlineSegs),
 	tracks,
 	vias,
 	pads: [],
@@ -75,6 +105,7 @@ console.log(JSON.stringify({
 	ok: true,
 	out: path.relative(root, outFile),
 	tracks: tracks.length,
+	outlineVertices: board.boardOutline.length,
 	vias: vias.length,
 	probeSkipped: PROBE.length,
 	sample: tracks[0] || null
