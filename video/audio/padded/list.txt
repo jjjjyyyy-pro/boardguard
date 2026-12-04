@@ -1,0 +1,8 @@
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/padded/01-title.wav'
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/padded/02-pain.wav'
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/padded/03-read.wav'
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/padded/04-report.wav'
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/padded/05-fix.wav'
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/padded/06-loop.wav'
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/padded/07-multimodel.wav'
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/padded/08-end.wav'

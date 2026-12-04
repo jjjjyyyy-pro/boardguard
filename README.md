@@ -15,7 +15,9 @@ node src/agent.js "把不达标的孔环和细线都改到合规"
 
 ## 演示视频
 
-[video/BoardGuard-demo.mp4](video/BoardGuard-demo.mp4) — 2 分钟，8 个画面，全部截图与数字来自真实运行。
+[video/BoardGuard-demo.mp4](video/BoardGuard-demo.mp4) — 1 分 52 秒，8 个画面，含中文配音与字幕；截图与数字全部来自真实运行。
+
+配音由 [video/audio.js](video/audio.js) 合成（CosyVoice2），画面由 [video/build.js](video/build.js) 渲染，两者用 [video/mux.js](video/mux.js) 合并。
 
 ## 为什么做这个
 
