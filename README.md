@@ -13,6 +13,10 @@ node src/agent.js "把不达标的孔环和细线都改到合规"
 # → resize_via     69418970 → 孔 0.3 / 盘 0.6
 ```
 
+## 演示视频
+
+[video/BoardGuard-demo.mp4](video/BoardGuard-demo.mp4) — 2 分钟，8 个画面，全部截图与数字来自真实运行。
+
 ## 为什么做这个
 
 - 打样一次几十到几百元，返工一次赔时间赔钱，但多数人下单前只跑一次 DRC

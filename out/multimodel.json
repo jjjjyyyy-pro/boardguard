@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-04T11:49:58.277Z",
+  "generatedAt": "2026-12-04T12:19:34.904Z",
   "models": [
     "GLM-4-32B",
     "DeepSeek-V3.2"
@@ -90,10 +90,10 @@
       "idx": 5,
       "answers": [
         "A",
-        "B"
+        "A"
       ],
-      "agreeWithRule": 1,
-      "unanimous": false
+      "agreeWithRule": 2,
+      "unanimous": true
     },
     {
       "no": 7,
@@ -134,7 +134,7 @@
     },
     {
       "model": "DeepSeek-V3.2",
-      "agreement": 6,
+      "agreement": 7,
       "total": 8
     }
   ]

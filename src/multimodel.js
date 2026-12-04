@@ -169,7 +169,7 @@ ${rows.map(r => `<tr>
   <td><b>${esc(r.nickname)}</b><div class="mono">${esc(r.fact)}</div></td>
   <td class="mono">${r.expected} · ${esc(LABEL[r.expected])}</td>
   ${r.answers.map(a => `<td class="${a === r.expected ? 'ok' : 'bad'}">${esc(a)}</td>`).join('')}
-  <td>${r.agreement}/${names.length}</td>
+  <td>${r.agreeWithRule}/${names.length}</td>
 </tr>`).join('')}
 </table>
 

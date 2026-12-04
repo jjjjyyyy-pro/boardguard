@@ -1,0 +1,17 @@
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/frames/01-title.png'
+duration 11
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/frames/02-pain.png'
+duration 13
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/frames/03-read.png'
+duration 15
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/frames/04-report.png'
+duration 16
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/frames/05-fix.png'
+duration 14
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/frames/06-loop.png'
+duration 16
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/frames/07-multimodel.png'
+duration 14
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/frames/08-end.png'
+duration 13
+file 'C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/frames/08-end.png'
