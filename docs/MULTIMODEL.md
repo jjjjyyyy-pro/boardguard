@@ -37,8 +37,8 @@ node src/multimodel.js out/demo.explain.json  # 再多模型验证
 | 智谱 GLM | 硅基流动聚合 | ⚠️ 同上 |
 | 月之暗面 Kimi | 硅基流动聚合 | ⚠️ 同上 |
 
-说明： 里未启用的模型带 `enabled: false` 与 `disabledReason`，
-`src/multimodel.js` 会自动跳过并在报告里注明，不会拿报错结果冒充模型不同意。
+说明：`bin/config.json` 里未启用的模型带 `enabled: false` 与 `disabledReason`，
+`src/multimodel.js` 会自动跳过并在报告里注明，不会拿报错结果冒充"模型不同意"。
 
 **为什么不直接把失败的调用算成'模型给出了不同意见'**：
 那会把技术故障伪装成验证结论，属于数据造假。报告里只统计真正拿到回答的模型。
