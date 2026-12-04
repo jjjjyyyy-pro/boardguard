@@ -47,6 +47,7 @@ node src/agent.js "把不达标的孔环和细线都改到合规"
 
 ```bash
 npm test                                   # 四个案例自检，一条命令验证
+node tools/pipeline.js                     # 一键全流程：建板→诊断→修复→复核→对比页（需 EDA 运行中）
 
 node src/engine.js cases/from-eda.json     # 规则判定
 node src/explain.js out/from-eda.report.json   # 人话报告（需 DeepSeek key）

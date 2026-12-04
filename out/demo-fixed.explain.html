@@ -20,7 +20,7 @@ h1{font-size:23px;margin:0 0 6px}
 .foot{margin-top:22px;font-size:12px;color:#656d76;text-align:center}
 </style></head><body><div class="wrap">
 <h1>BoardGuard 预检报告</h1>
-<div class="sub">PCB1 ｜ 解释引擎：deepseek-chat ｜ 2026-12-04 10:52:25</div>
+<div class="sub">PCB1 ｜ 解释引擎：deepseek-chat ｜ 2026-12-04 11:08:27</div>
 
 <div class="verdict">
   <div class="big">能做、不加价，但 1 处会被工程改动或影响良率。</div>
@@ -36,9 +36,9 @@ h1{font-size:23px;margin:0 0 6px}
 
 <div class="issue">
   <h3><span class="tag" style="background:#8250df">需工程确认</span>板框未绘制<span class="mono">boardOutline</span></h3>
-  <div class="row"><b>为什么危险：</b>没有板框，工厂不知道板子多大、从哪切，做出来外形全错，装不进外壳。</div>
-  <div class="row"><b>怎么改：</b>在机械层或板框层画闭合外形线，尺寸按结构图给的实际长宽。</div>
-  <div class="row"><b>对打样的影响：</b>工厂会退单，等补板框才能排产，交期直接往后拖。</div>
+  <div class="row"><b>为什么危险：</b>没板框工厂不知道从哪切，外形尺寸和拼板全定不了，做出来尺寸全错。</div>
+  <div class="row"><b>怎么改：</b>在机械层或外形层画闭合板框，线宽0.1mm，四角标清圆角半径。</div>
+  <div class="row"><b>对打样的影响：</b>工厂直接拒单，或工程代画板框但按改板收费，交期往后拖。</div>
   <div class="row mono">实测：工程里没有检测到板框，板边距离检查已跳过｜位置：-</div>
 </div>
 

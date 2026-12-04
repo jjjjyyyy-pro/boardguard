@@ -2,30 +2,19 @@
   "project": "PCB1",
   "source": {
     "kind": "lceda-pro CLI（真实工程数据）",
-    "pcbUuid": "7f4aa601ec324cf7",
+    "pcbUuid": "f50602273e15f003",
     "unit": "mil -> mm",
-    "readAt": "2026-12-04T10:52:18.380Z",
+    "readAt": "2026-12-04T11:08:08.918Z",
     "stackup": {
       "total": 62.99311199999999,
       "unit": "mil",
-      "layerCount": 9,
-      "layers": [
-        "Top Silkscreen Layer:0",
-        "Top Paste Mask Layer:0",
-        "Top Solder Mask Layer:0.3937007",
-        "Top Layer:1.3789524499999999",
-        "Dielectric1:59.448805699999994",
-        "Bottom Layer:1.37795245",
-        "Bottom Solder Mask Layer:0.3937007",
-        "Bottom Paste Mask Layer:0",
-        "Bottom Silkscreen Layer:0"
-      ]
+      "layerCount": 9
     }
   },
   "boardOutline": [],
   "tracks": [
     {
-      "id": "d4a89399b5c4ba8a",
+      "id": "908efec06ece0345",
       "net": "",
       "layer": "TOP",
       "width": 0.25,
@@ -41,7 +30,7 @@
       ]
     },
     {
-      "id": "7ed169dc24385114",
+      "id": "6dcd9fa4526d05b0",
       "net": "",
       "layer": "TOP",
       "width": 0.1,
@@ -57,7 +46,7 @@
       ]
     },
     {
-      "id": "41772765a58f683c",
+      "id": "be75dc9256b3f777",
       "net": "",
       "layer": "TOP",
       "width": 0.1,
@@ -73,23 +62,23 @@
       ]
     },
     {
-      "id": "e7a2467b1ed41162",
+      "id": "e53fceeb934ba54b",
       "net": "",
       "layer": "TOP",
       "width": 0.1,
       "points": [
         [
           10,
-          20.08
+          20.18
         ],
         [
           30,
-          20.08
+          20.18
         ]
       ]
     },
     {
-      "id": "e15b9d5397e5d65c",
+      "id": "f00a4454384f3eaf",
       "net": "",
       "layer": "TOP",
       "width": 0.25,
@@ -105,7 +94,7 @@
       ]
     },
     {
-      "id": "542a68793e691b61",
+      "id": "21b2bef1acf821d6",
       "net": "",
       "layer": "BOTTOM",
       "width": 0.25,
@@ -123,7 +112,7 @@
   ],
   "vias": [
     {
-      "id": "8070cca196968561",
+      "id": "13dd63cadb35e433",
       "net": "",
       "x": 35,
       "y": 10,
@@ -131,7 +120,7 @@
       "pad": 0.1981
     },
     {
-      "id": "1c27871f04a4ed5b",
+      "id": "0561c38a450ac278",
       "net": "",
       "x": 35,
       "y": 15,
@@ -139,7 +128,7 @@
       "pad": 0.5994
     },
     {
-      "id": "6941897065f1b9f6",
+      "id": "7bfb3323b099df9f",
       "net": "",
       "x": 35,
       "y": 20,
