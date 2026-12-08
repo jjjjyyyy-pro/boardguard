@@ -111,3 +111,21 @@ DeepSeek（DeepSeek-V3.2 / deepseek-chat / deepseek-reasoner）
 - [ ] 视频链接可在未登录状态播放
 - [ ] 视频简介含 `#嘉立创EDA AI生态热身赛`
 - [ ] README 首屏能看懂这是什么、有什么用
+
+---
+
+## 已提交记录
+
+| 项 | 内容 |
+|---|---|
+| 提交时间 | 2026-12-08 19:2x（北京时间） |
+| 赛道 | AI Agent 赛道（Agent / Skill / Workflow） |
+| 项目名称 | BoardGuard 自动改板助手 |
+| 仓库 | https://github.com/jjjjyyyy-pro/boardguard |
+| 视频 | https://boardguard-demo.app.workbuddy.host/?sharecode=A42HFAQKBB |
+| 厂商 | 智谱 GLM-4-32B；DeepSeek V3.2 / chat / reasoner |
+| 简述字数 | 1305 / 2000 |
+| 状态 | **作品审核中** |
+
+> 项目名称有 20 字符上限，原拟「BoardGuard｜打样前 DFM 预检与自动改板助手」超长被拦，
+> 最终使用「BoardGuard 自动改板助手」。
