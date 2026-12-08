@@ -32,7 +32,9 @@ node src/agent.js "把不达标的孔环和细线都改到合规"
 
 ## 演示视频
 
-[video/BoardGuard-demo-带配音.mp4](video/BoardGuard-demo-带配音.mp4) — 1 分 34 秒，9 个画面，中文配音 + 字幕，
+**在线观看：https://boardguard-demo.app.workbuddy.host/?sharecode=A42HFAQKBB**（1 分 34 秒）
+
+本地文件：`video/BoardGuard-demo-带配音.mp4`，9 个画面，中文配音 + 字幕，
 画面里的报告、对比页、多模型表格全部来自真实运行截图。
 
 生成链（全部开源工具）：

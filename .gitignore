@@ -19,3 +19,6 @@ vendor/
 video/clips/
 video/frames/
 video/audio/padded/
+
+# 演示页里的视频副本（原片在 video/）
+site/boardguard-demo.mp4
