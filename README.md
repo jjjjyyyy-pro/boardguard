@@ -15,9 +15,24 @@ node src/agent.js "把不达标的孔环和细线都改到合规"
 
 ## 演示视频
 
-[video/BoardGuard-demo.mp4](video/BoardGuard-demo.mp4) — 1 分 52 秒，8 个画面，含中文配音与字幕；截图与数字全部来自真实运行。
+[video/BoardGuard-demo-带配音.mp4](video/BoardGuard-demo-带配音.mp4) — 1 分 53 秒，9 个画面，中文配音 + 字幕，
+画面里的报告、对比页、多模型表格全部来自真实运行截图。
 
-配音由 [video/audio.js](video/audio.js) 合成（CosyVoice2），画面由 [video/build.js](video/build.js) 渲染，两者用 [video/mux.js](video/mux.js) 合并。
+生成链（全部开源工具）：
+
+| 环节 | 工具 |
+|---|---|
+| 画面渲染 | 自建 HTML 场景 + 浏览器截图（CDP） |
+| 视频编码 | ffmpeg —— GitHub 项目 ffmpeg-installer 的 Windows 构建（npm 包 @ffmpeg-installer/win32-x64） |
+| 中文配音 | CosyVoice2（硅基流动 API） |
+
+```bash
+npm i @ffmpeg-installer/win32-x64           # 取开源 ffmpeg
+cp node_modules/@ffmpeg-installer/win32-x64/ffmpeg.exe vendor/ffmpeg.exe
+node video/build.js                          # 渲染 9 个画面并编码
+node video/audio.js                          # 合成配音
+node video/mux.js                            # 合并成片
+```
 
 ## 为什么做这个
 

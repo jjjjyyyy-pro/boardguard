@@ -13,3 +13,9 @@ node_modules/
 .DS_Store
 Thumbs.db
 *.log
+
+# 本地二进制（开源 ffmpeg，由 npm 包提供，不入库）
+vendor/
+video/clips/
+video/frames/
+video/audio/padded/

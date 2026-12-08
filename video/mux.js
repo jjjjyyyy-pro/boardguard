@@ -9,15 +9,14 @@ const path = require('path');
 const { spawnSync } = require('child_process');
 
 const ROOT = path.join(__dirname, '..');
-const FFMPEG = ['C:/Program Files/EVCapture/ffmpeg.exe',
+const FFMPEG = [path.join(ROOT, 'vendor', 'ffmpeg.exe'), 'C:/Program Files/EVCapture/ffmpeg.exe',
 	'C:/Users/jiayang/AppData/Local/JianyingPro/Apps/10.2.0.13877/ffmpeg.exe']
 	.find(p => fs.existsSync(p));
 
 const durs = JSON.parse(fs.readFileSync(path.join(ROOT, 'video', 'audio', 'durations.json'), 'utf8'));
 
 // 画面时长以 concat.txt 为准（配音短于画面时补静音，长于画面时以画面为准）
-const concatTxt = fs.readFileSync(path.join(ROOT, 'video', 'concat.txt'), 'utf8');
-const frameDurs = [...concatTxt.matchAll(/duration (\d+)/g)].map(m => +m[1]);
+const frameDurs = JSON.parse(fs.readFileSync(path.join(ROOT, 'video', 'concat-durations.json'), 'utf8'));
 
 const ids = Object.keys(durs);
 const tmp = path.join(ROOT, 'video', 'audio', 'padded');
@@ -40,7 +39,7 @@ const audioWav = path.join(tmp, 'full.wav');
 let r = spawnSync(FFMPEG, ['-y', '-f', 'concat', '-safe', '0', '-i', listFile, '-c', 'copy', audioWav], { encoding: 'utf8' });
 if (!fs.existsSync(audioWav)) { console.error('音频拼接失败', (r.stderr || '').slice(-400)); process.exit(1); }
 
-const src = path.join(ROOT, 'video', 'BoardGuard-demo.mp4');
+const src = path.join(ROOT, 'video', 'BoardGuard-silent.mp4');
 const out = path.join(ROOT, 'video', 'BoardGuard-demo-带配音.mp4');
 r = spawnSync(FFMPEG, ['-y', '-i', src, '-i', audioWav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k',
 	'-shortest', out], { encoding: 'utf8' });

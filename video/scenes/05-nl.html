@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden;background:#0d1117}
+.stage{position:fixed;inset:0;display:flex;flex-direction:column;background:#0d1117;color:#e6edf3;
+  font-family:"Microsoft YaHei","Segoe UI",system-ui,sans-serif}
+.head{padding:3.2vh 5.5vw 0}
+.brand{display:flex;align-items:center;gap:1.1vw}
+.dot{width:1.4vh;height:1.4vh;border-radius:.4vh;background:#2f81f7}
+.brand b{font-size:2.4vh;letter-spacing:.05vh}
+.kicker{color:#7d8590;font-size:1.8vh;margin-top:.7vh}
+.body{flex:1;padding:1.5vh 5.5vw;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.cap{background:#161b22;border-top:1px solid #30363d;padding:2.4vh 5.5vw;font-size:2.95vh;line-height:1.5;color:#c9d1d9;flex:none}
+.cap b{color:#fff}
+h1{font-size:7vh;line-height:1.22;letter-spacing:-.1vh}
+h2{font-size:5vh;line-height:1.38;letter-spacing:-.05vh}
+.sub{font-size:2.9vh;color:#8b949e;margin-top:2vh}
+.num{color:#2f81f7}
+.card{background:#161b22;border:1px solid #30363d;border-radius:1.2vh;padding:2.6vh 2.8vw}
+.grid{display:grid;gap:2vh}
+.term{background:#0b0f14;border:1px solid #30363d;border-radius:1.2vh;padding:2.2vh 2vw;
+  font-family:Consolas,"Courier New",monospace;font-size:2.4vh;line-height:1.62;color:#a5d6ff;white-space:pre-wrap}
+.term .g{color:#7ee787}.term .m{color:#8b949e}.term .y{color:#f2cc60}.term .w{color:#e6edf3}
+.shot{border:1px solid #30363d;border-radius:1.2vh;overflow:hidden;background:#f6f7f9}
+.shot img{display:block;width:100%;height:auto}
+table{border-collapse:collapse;width:100%;font-size:2.5vh}
+th,td{border-bottom:1px solid #30363d;padding:1.5vh 1.1vw;text-align:left}
+th{color:#7d8590;font-weight:600;font-size:2.1vh}
+td.ok{color:#3fb950}
+</style></head>
+<body><div class="stage">
+  <div class="head"><div class="brand"><span class="dot"></span><b>BoardGuard</b></div>
+    <div class="kicker">打样前的自动改板助手</div></div>
+  <div class="body"><div class="grid" style="grid-template-columns:.9fr 1.1fr">
+        <div class="term"><span class="m"># 你只需要说人话</span>
+<span class="w">$ node src/agent.js</span>
+  <span class="y">"把不达标的孔环和细线
+   都改到合规"</span>
+
+<span class="g">模型输出 5 条具体操作</span></div>
+        <div class="card" style="font-size:2.55vh;line-height:2.05">
+          <div><span style="color:#7ee787">1</span> 线宽 0.10 → <b>0.25 mm</b></div>
+          <div><span style="color:#7ee787">2</span> 线宽 0.10 → <b>0.25 mm</b></div>
+          <div><span style="color:#7ee787">3</span> 线宽 0.10 → <b>0.25 mm</b></div>
+          <div><span style="color:#7ee787">4</span> 过孔 0.152/0.20 → <b>0.30/0.60 mm</b></div>
+          <div><span style="color:#7ee787">5</span> 焊盘 0.31 → <b>0.60 mm</b></div>
+        </div></div></div>
+  <div class="cap">模型把需求翻译成操作，<b>但改多少不由它说了算</b>——低于工艺下限的会被本地校验兜住。</div>
+</div></body></html>

@@ -11,7 +11,7 @@ const ROOT = path.join(__dirname, '..');
 const DIR = path.join(ROOT, 'video', 'audio');
 fs.mkdirSync(DIR, { recursive: true });
 
-const FFMPEG = ['C:/Program Files/EVCapture/ffmpeg.exe',
+const FFMPEG = [path.join(ROOT, 'vendor', 'ffmpeg.exe'), 'C:/Program Files/EVCapture/ffmpeg.exe',
 	'C:/Users/jiayang/AppData/Local/JianyingPro/Apps/10.2.0.13877/ffmpeg.exe']
 	.find(p => fs.existsSync(p));
 
@@ -24,12 +24,13 @@ const VOICE = 'FunAudioLLM/CosyVoice2-0.5B:alex';
 const lines = [
 	['01-title', '打样之前，先把会让你赔钱的问题挑出来。'],
 	['02-pain', 'DRC 只查设计规则对不对，不查这家工厂能不能做、会不会加钱。官方的 DFM 接口，个人版直接返回不可用。'],
-	['03-read', '它不是读你填的参数，而是直接读工程里的真实几何。我填零点一五毫米的孔，EDA 实际存成零点一五二四毫米，所以它只认读回来的值。'],
+	['03-read', '它不是读你填的参数，而是直接读工程里的真实几何。我填零点一五毫米的孔，EDA 实际存成零点一五二四毫米。'],
 	['04-report', '每条问题只回答三件事：为什么危险，怎么改，不改会怎样。'],
-	['05-fix', '然后它自己动手改。每改一步，都读回来看，确认真的改成功了。'],
-	['06-loop', '原来八个问题，修掉七个，剩一个板框。这个接口做不到，它就如实说需要手动画。'],
-	['07-multimodel', '同一份结论，交给不同厂商的模型交叉审计，分歧和原因全部公开。'],
-	['08-end', '三个测试案例，一条命令复现。能力边界也写在文档里。']
+	['05-nl', '你也可以只说人话。比如这句：把不达标的孔环和细线都改到合规。它会把要求翻译成五条具体操作。'],
+	['06-fix', '每个操作都标了依据哪条规则，数值低于工艺下限的，会被本地校验自动抬到下限。'],
+	['07-loop', '改完再查一遍。原来八个问题，修掉七个，剩一个板框，接口做不到，它如实说需要手动画。'],
+	['08-multimodel', '同一份结论，交给不同厂商的模型交叉审计，分歧和原因全部公开。'],
+	['09-end', '三个测试案例，一条命令复现。能力边界也写在文档里。']
 ];
 
 const durOf = file => {

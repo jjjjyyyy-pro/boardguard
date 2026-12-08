@@ -6,37 +6,42 @@
   },
   "02-pain": {
     "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/02-pain.mp3",
-    "audio": 9.34,
+    "audio": 9.58,
     "dur": 11
   },
   "03-read": {
     "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/03-read.mp3",
-    "audio": 11.9,
-    "dur": 13
+    "audio": 9.65,
+    "dur": 11
   },
   "04-report": {
     "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/04-report.mp3",
-    "audio": 5.33,
+    "audio": 5.06,
     "dur": 7
   },
-  "05-fix": {
-    "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/05-fix.mp3",
+  "05-nl": {
+    "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/05-nl.mp3",
+    "audio": 8.81,
+    "dur": 10
+  },
+  "06-fix": {
+    "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/06-fix.mp3",
+    "audio": 7.46,
+    "dur": 9
+  },
+  "07-loop": {
+    "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/07-loop.mp3",
+    "audio": 7.94,
+    "dur": 9
+  },
+  "08-multimodel": {
+    "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/08-multimodel.mp3",
     "audio": 5.93,
     "dur": 7
   },
-  "06-loop": {
-    "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/06-loop.mp3",
-    "audio": 6.05,
-    "dur": 8
-  },
-  "07-multimodel": {
-    "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/07-multimodel.mp3",
-    "audio": 6.29,
-    "dur": 8
-  },
-  "08-end": {
-    "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/08-end.mp3",
-    "audio": 4.54,
+  "09-end": {
+    "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/09-end.mp3",
+    "audio": 4.66,
     "dur": 6
   }
 }
