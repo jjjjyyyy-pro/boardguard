@@ -22,6 +22,14 @@ node src/agent.js "把不达标的孔环和细线都改到合规"
 # → resize_via     69418970 → 孔 0.3 / 盘 0.6
 ```
 
+## 长什么样
+
+| 诊断报告（每条都有定位、改法、后果） | 自动修复前后对比 |
+|---|---|
+| ![报告](docs/img/report.png) | ![对比](docs/img/closed-loop.png) |
+
+[![test](https://github.com/jjjjyyyy-pro/boardguard/actions/workflows/test.yml/badge.svg)](https://github.com/jjjjyyyy-pro/boardguard/actions/workflows/test.yml)
+
 ## 演示视频
 
 [video/BoardGuard-demo-带配音.mp4](video/BoardGuard-demo-带配音.mp4) — 1 分 34 秒，9 个画面，中文配音 + 字幕，
