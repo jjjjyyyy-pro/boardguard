@@ -1,47 +1,47 @@
 {
   "01-title": {
     "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/01-title.mp3",
-    "audio": 3.7,
-    "dur": 5
+    "audio": 4.51,
+    "dur": 6
   },
   "02-pain": {
     "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/02-pain.mp3",
-    "audio": 9.58,
-    "dur": 11
+    "audio": 13.82,
+    "dur": 15
   },
   "03-read": {
     "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/03-read.mp3",
-    "audio": 9.65,
-    "dur": 11
+    "audio": 13.13,
+    "dur": 15
   },
   "04-report": {
     "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/04-report.mp3",
-    "audio": 5.06,
-    "dur": 7
+    "audio": 7.1,
+    "dur": 9
   },
   "05-nl": {
     "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/05-nl.mp3",
-    "audio": 8.81,
-    "dur": 10
+    "audio": 10.9,
+    "dur": 12
   },
   "06-fix": {
     "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/06-fix.mp3",
-    "audio": 7.46,
-    "dur": 9
+    "audio": 6.67,
+    "dur": 8
   },
   "07-loop": {
     "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/07-loop.mp3",
-    "audio": 7.94,
-    "dur": 9
+    "audio": 9.6,
+    "dur": 11
   },
   "08-multimodel": {
     "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/08-multimodel.mp3",
-    "audio": 5.93,
-    "dur": 7
+    "audio": 8.06,
+    "dur": 10
   },
   "09-end": {
     "file": "C:/Users/jiayang/WorkBuddy/2026-12-04-12-39-52/dfm-agent/video/audio/09-end.mp3",
-    "audio": 4.66,
-    "dur": 6
+    "audio": 6.34,
+    "dur": 8
   }
 }

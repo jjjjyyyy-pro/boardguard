@@ -19,18 +19,18 @@ const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'bin', 'config.json'), 'u
 const KEY = (cfg.models || []).map(m => m.apiKey).find(Boolean) || cfg.deepseekApiKey;
 
 const MODEL = 'FunAudioLLM/CosyVoice2-0.5B';
-const VOICE = 'FunAudioLLM/CosyVoice2-0.5B:alex';
+const VOICE = 'FunAudioLLM/CosyVoice2-0.5B:bella';
 
 const lines = [
-	['01-title', '打样之前，先把会让你赔钱的问题挑出来。'],
-	['02-pain', 'DRC 只查设计规则对不对，不查这家工厂能不能做、会不会加钱。官方的 DFM 接口，个人版直接返回不可用。'],
-	['03-read', '它不是读你填的参数，而是直接读工程里的真实几何。我填零点一五毫米的孔，EDA 实际存成零点一五二四毫米。'],
-	['04-report', '每条问题只回答三件事：为什么危险，怎么改，不改会怎样。'],
-	['05-nl', '你也可以只说人话。比如这句：把不达标的孔环和细线都改到合规。它会把要求翻译成五条具体操作。'],
-	['06-fix', '每个操作都标了依据哪条规则，数值低于工艺下限的，会被本地校验自动抬到下限。'],
-	['07-loop', '改完再查一遍。原来八个问题，修掉七个，剩一个板框，接口做不到，它如实说需要手动画。'],
-	['08-multimodel', '同一份结论，交给不同厂商的模型交叉审计，分歧和原因全部公开。'],
-	['09-end', '三个测试案例，一条命令复现。能力边界也写在文档里。']
+	['01-title', '打样之前，先把它会让你赔钱的毛病，全挑出来。'],
+	['02-pain', '设计规则检查，只告诉你规则对不对。它不会告诉你，这家工厂能不能做，会不会偷偷加钱。官方那套可制造性检查，个人版直接给你一句：不可用。'],
+	['03-read', '它不读你填的参数，它读工程里真实的东西。你看，我填的是零点一五毫米的孔，软件存下来，变成了零点一五二四。'],
+	['04-report', '查完，每条只说三件事：为什么危险，怎么改，不改会怎样。'],
+	['05-nl', '你也可以直接说人话。比如这句：把不达标的孔环和细线，都改到合规。它就翻成五条具体操作。'],
+	['06-fix', '但改多少，不是它说了算。低于工艺下限的，本地校验会给你抬回来。'],
+	['07-loop', '改完，再查一遍。八个问题，修掉七个。剩下一个板框，这个接口画不了，它就直说：你得自己画。'],
+	['08-multimodel', '换一家厂商的模型，再看一遍。谁同意，谁不同意，为什么，全摆出来。'],
+	['09-end', '三个测试案例，一条命令就能复现。哪些做不到，也写在文档里。']
 ];
 
 const durOf = file => {
@@ -48,7 +48,7 @@ const durOf = file => {
 		const r = await fetch('https://api.siliconflow.cn/v1/audio/speech', {
 			method: 'POST',
 			headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + KEY },
-			body: JSON.stringify({ model: MODEL, voice: VOICE, input: text, response_format: 'mp3', speed: 1.0 }),
+			body: JSON.stringify({ model: MODEL, voice: VOICE, input: text, response_format: 'mp3', speed: 1.12 }),
 			signal: AbortSignal.timeout(60000)
 		});
 		if (r.status !== 200) { console.log('FAIL', r.status, (await r.text()).slice(0, 120)); process.exit(1); }

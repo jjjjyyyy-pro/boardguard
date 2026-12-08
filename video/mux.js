@@ -41,7 +41,7 @@ if (!fs.existsSync(audioWav)) { console.error('音频拼接失败', (r.stderr ||
 
 const src = path.join(ROOT, 'video', 'BoardGuard-silent.mp4');
 const out = path.join(ROOT, 'video', 'BoardGuard-demo-带配音.mp4');
-r = spawnSync(FFMPEG, ['-y', '-i', src, '-i', audioWav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '128k',
+r = spawnSync(FFMPEG, ['-y', '-i', src, '-i', audioWav, '-c:v', 'copy', '-af', 'loudnorm=I=-16:TP=-1.5:LRA=11', '-c:a', 'aac', '-b:a', '160k', '-ar', '48000',
 	'-shortest', out], { encoding: 'utf8' });
 if (!fs.existsSync(out)) { console.error('合并失败', (r.stderr || '').slice(-500)); process.exit(1); }
 console.log('done:', out, (fs.statSync(out).size / 1048576).toFixed(1) + 'MB');

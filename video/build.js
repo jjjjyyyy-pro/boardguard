@@ -169,7 +169,24 @@ const scenes = [
 	}
 ];
 
-const P = async (p, body) => (await fetch(PROXY + p, { method: body === undefined ? 'GET' : 'POST', body })).text();
+// 画面时长跟随配音：先跑 video/audio.js，再跑本脚本
+const audioDurFile = path.join(ROOT, 'video', 'audio', 'durations.json');
+if (fs.existsSync(audioDurFile)) {
+	const a = JSON.parse(fs.readFileSync(audioDurFile, 'utf8'));
+	scenes.forEach(s => { if (a[s.id]) s.dur = a[s.id].dur; });
+	console.log('画面时长已对齐配音');
+}
+
+async function P(p, body) {
+	for (let i = 0; i < 4; i++) {
+		try {
+			return (await fetch(PROXY + p, { method: body === undefined ? 'GET' : 'POST', body })).text();
+		} catch (e) {
+			if (i === 3) throw e;
+			await new Promise(r => setTimeout(r, 800 * (i + 1)));
+		}
+	}
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const run = args => spawnSync(FFMPEG, args, { encoding: 'utf8' });
 
@@ -181,6 +198,12 @@ const run = args => spawnSync(FFMPEG, args, { encoding: 'utf8' });
 
 	const clips = [];
 	for (const s of scenes) {
+		const exists = path.join(CLIPS, s.id + '.mp4');
+		if (fs.existsSync(exists) && !process.env.FORCE) {
+			clips.push({ id: s.id, file: exists, dur: s.dur });
+			console.log('skip', s.id, s.dur + 's');
+			continue;
+		}
 		const f = path.join(SCENES, s.id + '.html');
 		fs.writeFileSync(f, s.html, 'utf8');
 		await P('/navigate?target=' + tid, 'file:///' + f.replace(/\\/g, '/'));
