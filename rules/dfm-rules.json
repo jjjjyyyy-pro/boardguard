@@ -1,7 +1,7 @@
 {
   "meta": {
     "name": "LCEDA DFM Rules",
-    "version": "0.3.0",
+    "version": "0.4.0",
     "updated": "2026-12-04",
     "note": "数值为演示用初值，标注 verify=true 的条目必须在提交前对照嘉立创官方工艺能力表核对",
     "source": "https://www.jlc.com/portal/app/custompcb.html"
@@ -116,6 +116,26 @@
       "nickname": "锐角走线",
       "why": "小于 60 度的夹角在蚀刻时容易残留铜（酸角），造成短路或阻抗突变",
       "verify": false
+    },
+    {
+      "id": "PAD_TO_PAD",
+      "severity": "warning",
+      "param": "minPadClearance",
+      "value": 0.15,
+      "unit": "mm",
+      "nickname": "焊盘间距过小",
+      "why": "两个焊盘间距过小，回流焊时容易连锡桥接，需要开阻焊桥或改间距",
+      "verify": true
+    },
+    {
+      "id": "PAD_ANNULAR",
+      "severity": "error",
+      "param": "minPadAnnular",
+      "value": 0.13,
+      "unit": "mm",
+      "nickname": "焊盘环宽不足",
+      "why": "插件孔焊盘环宽不足，钻孔偏移会破环，焊点强度也不够",
+      "verify": true
     }
   ]
 }

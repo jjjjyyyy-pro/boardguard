@@ -1,0 +1,48 @@
+{
+  "engine": "deepseek-chat",
+  "project": "pad-case",
+  "generatedAt": "2026-12-08T11:06:03.098Z",
+  "verdict": "BLOCKED",
+  "costSummary": {
+    "blocked": 1,
+    "extra": 0,
+    "confirm": 1,
+    "payableRisk": true
+  },
+  "issues": [
+    {
+      "rule": "PAD_ANNULAR",
+      "nickname": "焊盘环宽不足",
+      "severity": "error",
+      "item": "P3",
+      "message": "环宽单边 0.050mm < 要求 0.13mm（焊盘 0.7 / 孔 0.6）",
+      "location": "20,22",
+      "suggestion": "加大焊盘到 ≥0.86mm，或减小孔径",
+      "why": "插件孔焊盘环宽不足，钻孔偏移会破环，焊点强度也不够",
+      "plainWhy": "焊盘环太窄，钻孔稍有偏差就破环，过波峰焊或返修时铜皮脱落、断线。",
+      "howToFix": "把P3焊盘直径加大到0.86mm以上，保证单边环宽≥0.13mm。",
+      "cost": {
+        "level": "blocked",
+        "text": "不改就下单，工厂判定钻孔对位风险高，通常拒单或要求加钱做特殊对位。"
+      },
+      "priority": 1
+    },
+    {
+      "rule": "PAD_TO_PAD",
+      "nickname": "焊盘间距过小",
+      "severity": "warning",
+      "item": "P1~P2",
+      "message": "焊盘边到边 0.050mm < 要求 0.15mm",
+      "location": "10,15",
+      "suggestion": "拉开焊盘间距到 ≥0.15mm；若结构受限，需在 CAM 阶段开阻焊桥并接受良率下降",
+      "why": "两个焊盘间距过小，回流焊时容易连锡桥接，需要开阻焊桥或改间距",
+      "plainWhy": "两焊盘离太近，焊接时锡膏容易连成桥，过炉后短路，板子直接报废。",
+      "howToFix": "把P1、P2焊盘边距拉开到0.15mm以上，或缩小焊盘尺寸。",
+      "cost": {
+        "level": "confirm",
+        "text": "不改就下单，工厂会按最小间距能力评估，多数直接拒单或要求你改文件重出。"
+      },
+      "priority": 2
+    }
+  ]
+}

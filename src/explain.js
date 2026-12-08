@@ -44,7 +44,9 @@ const COST = {
 	OUTLINE_CLOSED: { level: 'blocked', text: 'CAM 直接拒单，无法进入生产' },
 	OUTLINE_MISSING: { level: 'confirm', text: '没有成品尺寸无法排产，需先在板框层画闭合外形' },
 	VIA_TO_TRACK: { level: 'blocked', text: '钻孔啃到走线，形成缺口或短路，需改板重打' },
-	ACUTE_ANGLE: { level: 'confirm', text: '酸性夹角会残留铜，工厂可能要求整改后再排产' }
+	ACUTE_ANGLE: { level: 'confirm', text: '酸性夹角会残留铜，工厂可能要求整改后再排产' },
+	PAD_TO_PAD: { level: 'confirm', text: '连锡风险，工厂会要求拉开间距或开阻焊桥，良率下降' },
+	PAD_ANNULAR: { level: 'blocked', text: '钻孔偏移即破环，焊点强度不足，需改焊盘重做' }
 };
 
 /* ---------- 本地兜底解释（无 key 时也能出报告） ---------- */

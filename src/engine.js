@@ -137,6 +137,37 @@ const padsBox = (board.pads || []).map(p => ({
   });
 });
 
+/* ---------- 5b. pad to pad / pad annular ---------- */
+const padList = board.pads || [];
+for (let i = 0; i < padList.length; i++) {
+  const a = padList[i];
+  const aBox = { x1: a.x - a.w / 2, y1: a.y - a.h / 2, x2: a.x + a.w / 2, y2: a.y + a.h / 2 };
+
+  for (let j = i + 1; j < padList.length; j++) {
+    const b = padList[j];
+    if (a.layer && b.layer && a.layer !== b.layer) continue;
+    const bBox = { x1: b.x - b.w / 2, y1: b.y - b.h / 2, x2: b.x + b.w / 2, y2: b.y + b.h / 2 };
+    const gap = rectGap(aBox, bBox);
+    if (gap < R.PAD_TO_PAD.value) {
+      add('PAD_TO_PAD', `${a.id}~${b.id}`,
+        `焊盘边到边 ${gap.toFixed(3)}mm < 要求 ${R.PAD_TO_PAD.value}mm`,
+        `${a.x},${a.y}`,
+        '拉开焊盘间距到 ≥0.15mm；若结构受限，需在 CAM 阶段开阻焊桥并接受良率下降');
+    }
+  }
+
+  // 插件孔焊盘环宽：pads 里带 hole 字段时检查（过孔另有过孔规则）
+  if (a.hole > 0) {
+    const ring = (Math.min(a.w, a.h) - a.hole) / 2;
+    if (ring < R.PAD_ANNULAR.value) {
+      add('PAD_ANNULAR', a.id,
+        `环宽单边 ${ring.toFixed(3)}mm < 要求 ${R.PAD_ANNULAR.value}mm（焊盘 ${Math.min(a.w, a.h)} / 孔 ${a.hole}）`,
+        `${a.x},${a.y}`,
+        `加大焊盘到 ≥${(a.hole + 2 * R.PAD_ANNULAR.value).toFixed(2)}mm，或减小孔径`);
+    }
+  }
+}
+
 /* ---------- 6. drill to drill ---------- */
 const drills = [
   ...(board.vias || []).map(v => ({ id: v.id, x: v.x, y: v.y, d: v.drill })),

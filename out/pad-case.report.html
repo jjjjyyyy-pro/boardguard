@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<title>DFM 预检报告 - pad-case</title>
+<style>
+body{font-family:-apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:#f6f7f9;color:#1f2328;margin:0;padding:32px}
+.wrap{max-width:880px;margin:0 auto}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:#656d76;font-size:13px;margin-bottom:24px}
+.summary{display:flex;gap:12px;margin-bottom:24px}
+.card{flex:1;background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:16px}
+.card .n{font-size:26px;font-weight:600}
+.card .l{font-size:12px;color:#656d76;margin-top:2px}
+.verdict{background:#fff;border:1px solid #e5e7eb;border-left:4px solid #d93025;border-radius:10px;padding:14px 16px;margin-bottom:24px}
+.issue{background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:14px 16px;margin-bottom:10px}
+.issue h3{margin:0 0 6px;font-size:14px}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;color:#fff;margin-right:8px;vertical-align:1px}
+.meta{font-size:12px;color:#656d76;margin:4px 0}
+.fix{font-size:13px;margin-top:8px;padding-top:8px;border-top:1px dashed #e5e7eb}
+.fix b{color:#0b6b3a}
+</style></head><body><div class="wrap">
+<h1>可制造性预检报告</h1>
+<div class="sub">工程：pad-case ｜ 规则库 v0.4.0 ｜ 2026-12-08 11:06:25</div>
+<div class="summary">
+  <div class="card"><div class="n">2</div><div class="l">问题总数</div></div>
+  <div class="card"><div class="n" style="color:#d93025">1</div><div class="l">阻断级</div></div>
+  <div class="card"><div class="n" style="color:#e37400">1</div><div class="l">风险级</div></div>
+</div>
+<div class="verdict"><b>结论：BLOCKED</b> — 存在会导致做不出来或强制加价的问题，建议修改后再下单</div>
+<div class="issue">
+  <h3><span class="tag" style="background:#e37400">风险</span>焊盘间距过小 · P1~P2</h3>
+  <div class="meta">焊盘边到边 0.050mm &lt; 要求 0.15mm</div>
+  <div class="meta">位置：10,15</div>
+  <div class="fix"><b>建议：</b>拉开焊盘间距到 ≥0.15mm；若结构受限，需在 CAM 阶段开阻焊桥并接受良率下降<br><span style="color:#656d76">为什么：两个焊盘间距过小，回流焊时容易连锡桥接，需要开阻焊桥或改间距</span></div>
+</div><div class="issue">
+  <h3><span class="tag" style="background:#d93025">阻断</span>焊盘环宽不足 · P3</h3>
+  <div class="meta">环宽单边 0.050mm &lt; 要求 0.13mm（焊盘 0.7 / 孔 0.6）</div>
+  <div class="meta">位置：20,22</div>
+  <div class="fix"><b>建议：</b>加大焊盘到 ≥0.86mm，或减小孔径<br><span style="color:#656d76">为什么：插件孔焊盘环宽不足，钻孔偏移会破环，焊点强度也不够</span></div>
+</div>
+</div></body></html>

@@ -1,0 +1,19 @@
+{
+  "project": "pad-case",
+  "units": "mm",
+  "note": "焊盘类规则测试数据：两焊盘间距 0.05mm、插件焊盘环宽 0.05mm；板框完整，用于隔离焊盘规则",
+  "boardOutline": [[0, 0], [40, 0], [40, 30], [0, 30]],
+  "tracks": [
+    { "id": "T1", "layer": "TOP", "width": 0.25, "points": [[5, 5], [20, 5]] }
+  ],
+  "vias": [
+    { "id": "V1", "x": 25, "y": 8, "drill": 0.3, "pad": 0.6 }
+  ],
+  "pads": [
+    { "id": "P1", "x": 10, "y": 15, "w": 1.0, "h": 0.8, "hole": 0, "layer": "TOP", "net": "GND" },
+    { "id": "P2", "x": 11.05, "y": 15, "w": 1.0, "h": 0.8, "hole": 0, "layer": "TOP", "net": "VCC" },
+    { "id": "P3", "x": 20, "y": 22, "w": 0.7, "h": 0.7, "hole": 0.6, "layer": "TOP", "net": "GND" }
+  ],
+  "silkscreen": [],
+  "holes": []
+}

@@ -1,0 +1,34 @@
+{
+  "project": "pad-case",
+  "generatedAt": "2026-12-08T11:06:25.313Z",
+  "rulesVersion": "0.4.0",
+  "summary": {
+    "total": 2,
+    "errors": 1,
+    "warnings": 1,
+    "verdict": "BLOCKED",
+    "verdictText": "存在会导致做不出来或强制加价的问题，建议修改后再下单"
+  },
+  "issues": [
+    {
+      "rule": "PAD_TO_PAD",
+      "nickname": "焊盘间距过小",
+      "severity": "warning",
+      "item": "P1~P2",
+      "message": "焊盘边到边 0.050mm < 要求 0.15mm",
+      "location": "10,15",
+      "suggestion": "拉开焊盘间距到 ≥0.15mm；若结构受限，需在 CAM 阶段开阻焊桥并接受良率下降",
+      "why": "两个焊盘间距过小，回流焊时容易连锡桥接，需要开阻焊桥或改间距"
+    },
+    {
+      "rule": "PAD_ANNULAR",
+      "nickname": "焊盘环宽不足",
+      "severity": "error",
+      "item": "P3",
+      "message": "环宽单边 0.050mm < 要求 0.13mm（焊盘 0.7 / 孔 0.6）",
+      "location": "20,22",
+      "suggestion": "加大焊盘到 ≥0.86mm，或减小孔径",
+      "why": "插件孔焊盘环宽不足，钻孔偏移会破环，焊点强度也不够"
+    }
+  ]
+}

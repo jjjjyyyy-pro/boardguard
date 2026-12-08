@@ -93,7 +93,19 @@ const board = {
 	boardOutline: buildOutline(outlineSegs),
 	tracks,
 	vias,
-	pads: [],
+	pads: (geo.pads || []).map(p => {
+		const w = p.Width != null ? toMm(p.Width) : (p.PadWidth != null ? toMm(p.PadWidth) : null);
+		const h = p.Height != null ? toMm(p.Height) : (p.PadHeight != null ? toMm(p.PadHeight) : null);
+		const hole = p.HoleDiameter != null ? toMm(p.HoleDiameter) : (p.Hole != null ? toMm(p.Hole) : 0);
+		return {
+			id: p.PrimitiveId,
+			x: toMm(p.X), y: toMm(p.Y),
+			w: w || 0, h: h || 0,
+			hole,
+			layer: LAYER_NAME[p.Layer] || String(p.Layer || ''),
+			net: p.Net || ''
+		};
+	}).filter(p => p.w > 0 && p.h > 0),
 	silkscreen: [],
 	holes: []
 };
